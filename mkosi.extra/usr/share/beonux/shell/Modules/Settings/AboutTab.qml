@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Effects
+import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
@@ -19,6 +20,28 @@ Item {
     readonly property string kofiUrl: "https://github.com/sebastienrousseau/beonux"
     readonly property string discordUrl: "https://github.com/sebastienrousseau/beonux/discussions"
     readonly property string redditUrl: "https://github.com/sebastienrousseau/beonux/issues"
+
+    property var beonuxStatusRows: []
+
+    Process {
+        id: beonuxStatusProbe
+        running: Qt.platform.os === "linux"
+        command: ["beonux-ctl", "status"]
+        stdout: SplitParser {
+            onRead: data => {
+                const idx = data.indexOf(":");
+                if (idx > 0) {
+                    const key = data.slice(0, idx).trim();
+                    const val = data.slice(idx + 1).trim();
+                    if (key && val) {
+                        const next = root.beonuxStatusRows.slice();
+                        next.push({ label: key, value: val });
+                        root.beonuxStatusRows = next;
+                    }
+                }
+            }
+        }
+    }
 
     readonly property var compositor: {
         switch (true) {
@@ -300,6 +323,25 @@ Item {
                                 textColor: Theme.primary
                             }
                         }
+                    }
+                }
+            }
+        }
+
+        SettingsDeferred {
+            when: root.beonuxStatusRows.length > 0
+
+            SettingsCard {
+                iconName: "verified_user"
+                title: I18n.tr("Beonux OS")
+
+                Repeater {
+                    model: root.beonuxStatusRows
+
+                    SettingsRow {
+                        required property var modelData
+                        title: modelData.label
+                        trailingBadge: modelData.value
                     }
                 }
             }
