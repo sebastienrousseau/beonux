@@ -10,8 +10,8 @@ DShapeHero {
 
     readonly property string version: {
         const semver = ShellVersionService.semverVersion.replace(/^v/, "");
-        const base = semver.match(/^\d+\.\d+/);
-        return base ? base[0] : semver || SystemUpdateService.shellRunning.replace(/^v/, "");
+        const base = semver.match(/^\d+\.\d+\.\d+/);
+        return base ? base[0] : semver || "0.0.1";
     }
     readonly property real titleBaseSize: Theme.fontSizeDisplayLarge * 0.8
     readonly property real lockupWidth: availableWidth - bear.width - Theme.spacingL
@@ -23,7 +23,7 @@ DShapeHero {
 
     StyledTextMetrics {
         id: titleMetrics
-        text: "dms " + root.version
+        text: "beonux " + root.version
         font.pixelSize: root.titleBaseSize
         font.weight: Theme.fontWeightBold
     }
@@ -47,7 +47,7 @@ DShapeHero {
                 LayoutMirroring.enabled: false
 
                 StyledText {
-                    text: "dms"
+                    text: "beonux"
                     font.pixelSize: root.titleSize
                     font.weight: Theme.fontWeightBold
                     color: root.contentColor

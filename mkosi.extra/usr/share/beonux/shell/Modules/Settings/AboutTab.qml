@@ -91,15 +91,7 @@ Item {
     }
 
     function versionText() {
-        const running = SystemUpdateService.shellRunning;
-        if (!SystemUpdateService.sysupdateAvailable || !running)
-            return ShellVersionService.shellVersion ? `beonux ${ShellVersionService.shellVersion}` : "beonux";
-        if (SystemUpdateService.shellChannel !== "git")
-            return /^\d/.test(running) ? `beonux v${running}` : `beonux ${running}`;
-        // COPR builds (0.0.git.N.hash) carry no base version; the VERSION file does.
-        const base = running.startsWith("0.0.git") ? ShellVersionService.semverVersion : running.replace(/^v/, "").split("+")[0];
-        const build = SystemUpdateService.shellGitBuild;
-        return build > 0 ? `dms (git) v${base}-${build}` : `dms (git) ${running}`;
+        return ShellVersionService.shellVersion ? `beonux ${ShellVersionService.shellVersion}` : "beonux 0.0.1";
     }
 
     component LogoImage: Image {
@@ -114,8 +106,8 @@ Item {
         ReleaseHero {
             DButton {
                 anchors.left: parent.left
-                text: I18n.tr("Support DMS", "about page hero button, opens the Ko-fi donation page")
-                iconName: "favorite"
+                text: I18n.tr("Beonux GitHub")
+                iconName: "code"
                 tooltipText: root.host(root.kofiUrl)
                 onClicked: Qt.openUrlExternally(root.kofiUrl)
             }
@@ -125,7 +117,7 @@ Item {
             SettingsCard {
                 SettingsRow {
                     body: StyledText {
-                        text: I18n.tr('DMS is a modern, highly customizable desktop shell that looks great out of the box, without sacrificing the freedom to make it your own.<br/><br/>Built with %1 and %2, it brings together panels, widgets, system controls, and more into a cohesive desktop experience.', 'about page blurb, %1 is a Quickshell link, %2 is a Go link').arg(`<a href="${Site.docs}/qtbase" style="text-decoration:none; color:${Theme.primary};">dux-qt-runtime</a>`).arg(`<a href="https://go.dev" style="text-decoration:none; color:${Theme.primary};">Go</a>`)
+                        text: I18n.tr('Beonux is an immutable, verified CachyOS + niri workstation designed with Dusk & Porcelain glass-and-ceramic materials.<br/><br/>Built with %1 and %2, it pairs dm-verity verified /usr images with Beonux Ceramic icons and Golden-Ratio Fold wallpapers.').arg(`<a href="${Site.docs}" style="text-decoration:none; color:${Theme.primary};">beonux-shell</a>`).arg(`<a href="https://github.com/niri-wm/niri" style="text-decoration:none; color:${Theme.primary};">niri</a>`)
                         textFormat: Text.RichText
                         font.pixelSize: Theme.fontSizeMedium
                         linkColor: Theme.primary
@@ -182,21 +174,17 @@ Item {
                 }
 
                 SettingsLinkRow {
-                    title: "niri/dux Discord"
+                    title: "Beonux Discussions"
                     subtitle: root.host(root.discordUrl)
                     url: root.discordUrl
-                    leading: LogoImage {
-                        source: root.assetsDir + "discord.svg"
-                    }
+                    iconName: "forum"
                 }
 
                 SettingsLinkRow {
-                    title: "r/duxlabs"
+                    title: "Beonux Issues"
                     subtitle: root.host(root.redditUrl)
                     url: root.redditUrl
-                    leading: LogoImage {
-                        source: root.assetsDir + "reddit.svg"
-                    }
+                    iconName: "bug_report"
                 }
 
                 SettingsLinkRow {
