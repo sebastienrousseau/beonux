@@ -25,11 +25,11 @@ fn main() -> ExitCode {
         Ok(Command::Version) => {
             println!("beonux-ctl {}", env!("CARGO_PKG_VERSION"));
             ExitCode::SUCCESS
-        },
+        }
         Ok(Command::Help) => {
             print_help();
             ExitCode::SUCCESS
-        },
+        }
         Ok(Command::Status) => {
             let content = fs::read_to_string("/usr/lib/os-release").unwrap_or_default();
             let meta = parse_os_release(&content);
@@ -52,7 +52,7 @@ fn main() -> ExitCode {
                     .unwrap_or("unknown")
             );
             ExitCode::SUCCESS
-        },
+        }
         Ok(Command::PowerMode(Some(pm))) => {
             println!(
                 "Power Mode: {} (AMD EPP hint: {})",
@@ -60,18 +60,18 @@ fn main() -> ExitCode {
                 pm.epp_hint()
             );
             ExitCode::SUCCESS
-        },
+        }
         Ok(Command::PowerMode(None)) => {
             println!("Power Mode: Balanced (specify saver | balanced | performance)");
             ExitCode::SUCCESS
-        },
+        }
         Ok(cmd) => {
             println!("Command {:?} ready (executes on Beonux target host).", cmd);
             ExitCode::SUCCESS
-        },
+        }
         Err(err) => {
             eprintln!("beonux-ctl: {err}");
             ExitCode::FAILURE
-        },
+        }
     }
 }

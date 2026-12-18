@@ -1,0 +1,4 @@
+# Pin rustfmt to its defaults for this repository, so a rustfmt.toml in a
+# parent directory (such as ~/.rustfmt.toml) never changes local output and
+# local `cargo fmt --check` matches CI.
+edition = "2021"
