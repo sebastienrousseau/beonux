@@ -22,6 +22,8 @@ gh = "latest"
 age = "latest"
 sops = "latest"
 cosign = "latest"
+"aqua:pvolok/mprocs" = "latest"
+"aqua:topgrade-rs/topgrade" = "latest"
 
 # Sebastien Rousseau Rust ecosystem (installed via cargo backend on first sync)
 "cargo:password-generator-pro" = "latest"
