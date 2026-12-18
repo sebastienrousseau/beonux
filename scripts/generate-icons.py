@@ -157,26 +157,78 @@ APPS = {
 
 # Ceramic Folders: unified folder silhouette with subtle embossed glyph per folder
 PLACES = {
-    "folder": ("#3b84e6", "#1e5bb3", ""),
+    "folder": ("#5ba4ff", "#2e78e6", ""),
+    "folder-open": ("#5ba4ff", "#2e78e6", ""),
+    "inode-directory": ("#5ba4ff", "#2e78e6", ""),
     "folder-home": (
-        "#3b84e6",
-        "#1e5bb3",
+        "#5ba4ff",
+        "#2e78e6",
+        '<path d="M 6 12 L 12 6.8 L 18 12"/><path d="M 8 10.6 V 17.2 H 16 V 10.6"/>',
+    ),
+    "user-home": (
+        "#5ba4ff",
+        "#2e78e6",
         '<path d="M 6 12 L 12 6.8 L 18 12"/><path d="M 8 10.6 V 17.2 H 16 V 10.6"/>',
     ),
     "folder-code": (
-        "#6d56e8",
-        "#4732b5",
+        "#7a68f0",
+        "#4c37c0",
         '<polyline points="8.8 9 5.5 12 8.8 15"/><polyline points="15.2 9 18.5 12 15.2 15"/><line x1="13" y1="8" x2="11" y2="16"/>',
     ),
     "folder-documents": (
-        "#3b84e6",
-        "#1e5bb3",
+        "#5ba4ff",
+        "#2e78e6",
         '<line x1="7.5" y1="9.5" x2="16.5" y2="9.5"/><line x1="7.5" y1="12.5" x2="16.5" y2="12.5"/><line x1="7.5" y1="15.5" x2="13.5" y2="15.5"/>',
     ),
     "folder-downloads": (
-        "#209c64",
-        "#126b42",
+        "#2db37a",
+        "#157a4e",
         '<line x1="12" y1="7" x2="12" y2="15"/><polyline points="8.5 11.8 12 15.3 15.5 11.8"/><line x1="7" y1="17.5" x2="17" y2="17.5"/>',
+    ),
+    "folder-desktop": (
+        "#5ba4ff",
+        "#2e78e6",
+        '<rect x="6.5" y="7.5" width="11" height="8" rx="1.2"/><line x1="9" y1="17.5" x2="15" y2="17.5"/>',
+    ),
+    "user-desktop": (
+        "#5ba4ff",
+        "#2e78e6",
+        '<rect x="6.5" y="7.5" width="11" height="8" rx="1.2"/><line x1="9" y1="17.5" x2="15" y2="17.5"/>',
+    ),
+    "folder-music": (
+        "#7a68f0",
+        "#4c37c0",
+        '<path d="M 10 15.5 V 8.5 L 16 7.5 V 14.5"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="14.5" cy="14.5" r="1.5"/>',
+    ),
+    "folder-pictures": (
+        "#1fb5c4",
+        "#0e7f8c",
+        '<rect x="6.5" y="7.5" width="11" height="9" rx="1.2"/><polyline points="7.5 15 10.5 11.8 13 14.2 14.8 12.6 16.5 15"/>',
+    ),
+    "folder-videos": (
+        "#d2558c",
+        "#962a5a",
+        '<polygon points="9.5 8.5 16.5 12 9.5 15.5"/>',
+    ),
+    "folder-publicshare": (
+        "#5ba4ff",
+        "#2e78e6",
+        '<circle cx="12" cy="10" r="2"/><path d="M 8 16.5 C 8 14.3 9.8 13 12 13 C 14.2 13 16 14.3 16 16.5"/>',
+    ),
+    "folder-templates": (
+        "#6b7686",
+        "#434c5a",
+        '<rect x="7.5" y="7.5" width="9" height="9" rx="1" stroke-dasharray="2 1.5"/>',
+    ),
+    "user-trash": (
+        "#6b7686",
+        "#434c5a",
+        '<line x1="7.5" y1="8.5" x2="16.5" y2="8.5"/><path d="M 9 8.5 V 16.5 H 15 V 8.5"/>',
+    ),
+    "user-trash-full": (
+        "#f2694b",
+        "#c23a22",
+        '<line x1="7.5" y1="8.5" x2="16.5" y2="8.5"/><path d="M 9 8.5 V 16.5 H 15 V 8.5"/><line x1="11" y1="11" x2="11" y2="14.5"/><line x1="13" y1="11" x2="13" y2="14.5"/>',
     ),
 }
 

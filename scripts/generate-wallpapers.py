@@ -86,33 +86,33 @@ def render_wallpaper(width: int, height: int, mode: str, out_path: str):
     ]
 
     if mode == "dark":
-        # Obsidian-Cobalt Night Studio (linear RGB)
-        bg_top = np.array([0.0035, 0.0045, 0.010], dtype=np.float32)
-        bg_bot = np.array([0.013, 0.023, 0.056], dtype=np.float32)
+        # Beonux Dusk Fold Studio (linear RGB: surface-page #0D0D18, dusk #241F36, periwinkle #A9AEEA, gilt #D9B77E, slate #4C5B86)
+        bg_top = np.array([0.0042, 0.0042, 0.0110], dtype=np.float32)
+        bg_bot = np.array([0.0180, 0.0145, 0.0420], dtype=np.float32)
         plane_colors = [
-            (np.array([0.004, 0.006, 0.013]), np.array([0.020, 0.034, 0.080]), np.array([0.080, 0.135, 0.265]), np.array([0.55, 0.72, 1.00])),
-            (np.array([0.004, 0.005, 0.012]), np.array([0.017, 0.025, 0.056]), np.array([0.048, 0.072, 0.155]), np.array([0.58, 0.72, 1.00])),
-            (np.array([0.006, 0.007, 0.015]), np.array([0.026, 0.031, 0.068]), np.array([0.072, 0.085, 0.182]), np.array([0.68, 0.78, 1.00])),
-            (np.array([0.008, 0.009, 0.017]), np.array([0.035, 0.038, 0.080]), np.array([0.095, 0.098, 0.205]), np.array([0.80, 0.87, 1.00])),
-            (np.array([0.006, 0.007, 0.015]), np.array([0.028, 0.031, 0.068]), np.array([0.066, 0.074, 0.155]), np.array([0.66, 0.76, 1.00])),
+            (np.array([0.0042, 0.0042, 0.0110]), np.array([0.0220, 0.0180, 0.0520]), np.array([0.0750, 0.0880, 0.2150]), np.array([0.400, 0.425, 0.825])),
+            (np.array([0.0055, 0.0050, 0.0135]), np.array([0.0240, 0.0210, 0.0580]), np.array([0.0700, 0.0820, 0.1950]), np.array([0.400, 0.425, 0.825])),
+            (np.array([0.0075, 0.0065, 0.0170]), np.array([0.0320, 0.0280, 0.0720]), np.array([0.0950, 0.1050, 0.2350]), np.array([0.680, 0.520, 0.280])),
+            (np.array([0.0090, 0.0080, 0.0200]), np.array([0.0380, 0.0340, 0.0820]), np.array([0.1150, 0.1250, 0.2650]), np.array([0.620, 0.650, 0.960])),
+            (np.array([0.0065, 0.0060, 0.0155]), np.array([0.0280, 0.0250, 0.0640]), np.array([0.0820, 0.0940, 0.2100]), np.array([0.520, 0.560, 0.880])),
         ]
-        rim_strength = 0.70
-        shadow_depth = 0.91
-        grain_sigma = 0.0023
+        rim_strength = 0.72
+        shadow_depth = 0.90
+        grain_sigma = 0.0047
     else:
-        # Alabaster-Champagne-Mist Day Studio (linear RGB)
-        bg_top = np.array([0.79, 0.81, 0.86], dtype=np.float32)
-        bg_bot = np.array([0.28, 0.38, 0.54], dtype=np.float32)
+        # Beonux Porcelain Fold Studio (linear RGB: surface-page #F2ECE3, periwinkle #B4BCCE, gilt #8A6526, umber #6A5040)
+        bg_top = np.array([0.880, 0.835, 0.770], dtype=np.float32)
+        bg_bot = np.array([0.460, 0.495, 0.595], dtype=np.float32)
         plane_colors = [
-            (np.array([0.26, 0.35, 0.49]), np.array([0.78, 0.80, 0.85]), np.array([0.91, 0.93, 0.96]), np.array([1.00, 1.00, 1.00])),
-            (np.array([0.23, 0.26, 0.39]), np.array([0.63, 0.66, 0.75]), np.array([0.85, 0.87, 0.92]), np.array([1.00, 0.99, 1.00])),
-            (np.array([0.46, 0.40, 0.36]), np.array([0.82, 0.76, 0.70]), np.array([0.95, 0.92, 0.87]), np.array([1.00, 0.99, 0.97])),
-            (np.array([0.48, 0.37, 0.26]), np.array([0.84, 0.74, 0.62]), np.array([0.97, 0.92, 0.83]), np.array([1.00, 0.99, 0.95])),
-            (np.array([0.50, 0.36, 0.22]), np.array([0.82, 0.69, 0.50]), np.array([0.95, 0.87, 0.73]), np.array([1.00, 0.98, 0.93])),
+            (np.array([0.420, 0.460, 0.560]), np.array([0.840, 0.815, 0.775]), np.array([0.945, 0.920, 0.885]), np.array([1.000, 0.992, 0.975])),
+            (np.array([0.360, 0.390, 0.480]), np.array([0.720, 0.745, 0.815]), np.array([0.880, 0.895, 0.935]), np.array([1.000, 0.990, 0.980])),
+            (np.array([0.480, 0.410, 0.360]), np.array([0.835, 0.780, 0.720]), np.array([0.955, 0.925, 0.885]), np.array([1.000, 0.992, 0.975])),
+            (np.array([0.500, 0.390, 0.250]), np.array([0.855, 0.775, 0.655]), np.array([0.965, 0.925, 0.855]), np.array([1.000, 0.990, 0.965])),
+            (np.array([0.440, 0.370, 0.310]), np.array([0.810, 0.745, 0.665]), np.array([0.940, 0.895, 0.835]), np.array([1.000, 0.988, 0.960])),
         ]
-        rim_strength = 0.58
-        shadow_depth = 0.62
-        grain_sigma = 0.0026
+        rim_strength = 0.60
+        shadow_depth = 0.60
+        grain_sigma = 0.0047
 
     # Base canvas with Golden Section diagonal studio lighting
     bg_grad = np.clip(INV_PHI * ny + INV_PHI2 * nx, 0.0, 1.0)[..., None]
