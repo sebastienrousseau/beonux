@@ -48,14 +48,19 @@ jobs:
           "$RUNNER_TEMP/mkosi-venv/bin/pip" install \
             "git+https://github.com/systemd/mkosi.git@ecf7f5702bb2052b7a69cab3fe7d37bc3b9ad77b"
 
-      - name: Import CachyOS signing key
+      - name: Install CachyOS signing key
         run: |
-          sudo mkdir -p /var/cache/pacman/pkg /usr/share/pacman/keyrings
-          sudo pacman-key --init
-          sudo pacman-key --recv-keys F3B607488DB35A47 --keyserver keyserver.ubuntu.com
-          sudo pacman-key --lsign-key F3B607488DB35A47
-          sudo pacman-key --export F3B607488DB35A47 | sudo tee /usr/share/pacman/keyrings/cachyos.gpg >/dev/null
-          printf "F3B607488DB35A47:4:\n" | sudo tee /usr/share/pacman/keyrings/cachyos-trusted >/dev/null
+          # mkosi builds its own pacman keyring from the host's keyring
+          # directory. On Ubuntu that is /usr/share/keyrings, not the Arch
+          # path /usr/share/pacman/keyrings, so install the committed key
+          # (fingerprint 882DCFE48E2051D48E2562ABF3B607488DB35A47) and its
+          # trust file into both.
+          sudo mkdir -p /var/cache/pacman/pkg
+          for dir in /usr/share/keyrings /usr/share/pacman/keyrings; do
+            sudo install -D -m 0644 -t "$dir" \
+              mkosi.sandbox/usr/share/pacman/keyrings/cachyos.gpg \
+              mkosi.sandbox/usr/share/pacman/keyrings/cachyos-trusted
+          done
 
       - name: Build Beonux image (${{ matrix.profile }})
         run: |
