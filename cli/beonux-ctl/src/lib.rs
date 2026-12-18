@@ -241,8 +241,14 @@ MALFORMED_LINE
 "#;
         let parsed = parse_os_release(sample);
         assert_eq!(parsed.get("NAME").map(String::as_str), Some("Beonux"));
-        assert_eq!(parsed.get("PRETTY_NAME").map(String::as_str), Some("Beonux Linux"));
-        assert_eq!(parsed.get("IMAGE_ID").map(String::as_str), Some("beonux-znver4"));
+        assert_eq!(
+            parsed.get("PRETTY_NAME").map(String::as_str),
+            Some("Beonux Linux")
+        );
+        assert_eq!(
+            parsed.get("IMAGE_ID").map(String::as_str),
+            Some("beonux-znver4")
+        );
         assert!(!parsed.contains_key("INVALID-KEY"));
         assert_eq!(parsed.len(), 3);
     }
@@ -266,13 +272,34 @@ MALFORMED_LINE
     #[test]
     fn cli_command_parsing() {
         assert_eq!(Command::parse(["beonux-ctl"]).unwrap(), Command::Help);
-        assert_eq!(Command::parse(["beonux-ctl", "status"]).unwrap(), Command::Status);
-        assert_eq!(Command::parse(["beonux-ctl", "doctor"]).unwrap(), Command::Doctor);
-        assert_eq!(Command::parse(["beonux-ctl", "check-update"]).unwrap(), Command::CheckUpdate);
-        assert_eq!(Command::parse(["beonux-ctl", "update"]).unwrap(), Command::Update);
-        assert_eq!(Command::parse(["beonux-ctl", "dotfiles"]).unwrap(), Command::Dotfiles);
-        assert_eq!(Command::parse(["beonux-ctl", "--version"]).unwrap(), Command::Version);
-        assert_eq!(Command::parse(["beonux-ctl", "power-mode"]).unwrap(), Command::PowerMode(None));
+        assert_eq!(
+            Command::parse(["beonux-ctl", "status"]).unwrap(),
+            Command::Status
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "doctor"]).unwrap(),
+            Command::Doctor
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "check-update"]).unwrap(),
+            Command::CheckUpdate
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "update"]).unwrap(),
+            Command::Update
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "dotfiles"]).unwrap(),
+            Command::Dotfiles
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "--version"]).unwrap(),
+            Command::Version
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "power-mode"]).unwrap(),
+            Command::PowerMode(None)
+        );
         assert_eq!(
             Command::parse(["beonux-ctl", "power-mode", "performance"]).unwrap(),
             Command::PowerMode(Some(PowerMode::Performance))
@@ -284,10 +311,22 @@ MALFORMED_LINE
     #[test]
     fn version_rollover_ordering() {
         assert_eq!(compare_versions("0.0.1", "0.0.2").unwrap(), Ordering::Less);
-        assert_eq!(compare_versions("0.0.999", "0.1.0").unwrap(), Ordering::Less);
-        assert_eq!(compare_versions("0.1.0", "0.0.999").unwrap(), Ordering::Greater);
-        assert_eq!(compare_versions("0.999.999", "1.0.0").unwrap(), Ordering::Less);
-        assert_eq!(compare_versions("v0.0.1", "0.0.1").unwrap(), Ordering::Equal);
+        assert_eq!(
+            compare_versions("0.0.999", "0.1.0").unwrap(),
+            Ordering::Less
+        );
+        assert_eq!(
+            compare_versions("0.1.0", "0.0.999").unwrap(),
+            Ordering::Greater
+        );
+        assert_eq!(
+            compare_versions("0.999.999", "1.0.0").unwrap(),
+            Ordering::Less
+        );
+        assert_eq!(
+            compare_versions("v0.0.1", "0.0.1").unwrap(),
+            Ordering::Equal
+        );
         assert!(compare_versions("invalid", "0.0.1").is_err());
     }
 }
