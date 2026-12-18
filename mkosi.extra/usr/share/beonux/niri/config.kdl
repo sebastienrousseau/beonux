@@ -82,9 +82,8 @@ environment {
     VISUAL "hx"
 }
 
-// Launch Golden Ratio Beonux wallpaper, dux-shell, and rootless XWayland on startup
+// Launch Golden Ratio Beonux wallpaper and rootless XWayland on startup (dms.service starts via graphical-session.target)
 spawn-at-startup "swaybg" "-m" "fill" "-i" "/usr/share/beonux/wallpapers/beonux-dark.png"
-spawn-at-startup "dms" "run"
 spawn-at-startup "xwayland-satellite"
 
 binds {
