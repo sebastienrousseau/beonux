@@ -3,15 +3,25 @@
 # mise toolchains (from sebastienrousseau/dotfiles), and Google Chrome (Flathub).
 set -euo pipefail
 
-CHEZMOI_DIR="${HOME}/.local/share/chezmoi"
+DOTFILES_DIR="${HOME}/.dotfiles"
 SEED_DIR="/usr/share/beonux/dotfiles"
 
-# 1. Immediately seed and apply baked-in dotfiles (works 100% offline).
-if [ ! -d "$CHEZMOI_DIR" ] && [ -d "$SEED_DIR" ]; then
-    mkdir -p "${HOME}/.local/share"
-    cp -a "$SEED_DIR" "$CHEZMOI_DIR"
+# 1. Immediately seed ~/.dotfiles (expected by .chezmoi.toml.tmpl), link `dot`,
+#    and run `chezmoi init --apply --force` (works 100% offline).
+if [ ! -d "$DOTFILES_DIR" ] && [ -d "$SEED_DIR" ]; then
+    cp -a "$SEED_DIR" "$DOTFILES_DIR"
+fi
+
+if [ -d "$DOTFILES_DIR" ]; then
+    mkdir -p "${HOME}/.local/bin" "${HOME}/.local/share"
+    if [ -x "${DOTFILES_DIR}/bin/dot" ]; then
+        ln -sf "${DOTFILES_DIR}/bin/dot" "${HOME}/.local/bin/dot"
+    fi
+    if [ ! -e "${HOME}/.local/share/chezmoi" ]; then
+        ln -sf "$DOTFILES_DIR" "${HOME}/.local/share/chezmoi"
+    fi
     if command -v chezmoi >/dev/null 2>&1; then
-        chezmoi apply --force || true
+        chezmoi init --source "$DOTFILES_DIR" --apply --force || true
     fi
 fi
 
@@ -30,17 +40,18 @@ if [ "$online" -ne 1 ]; then
 fi
 
 if command -v chezmoi >/dev/null 2>&1; then
-    if [ -d "$CHEZMOI_DIR" ]; then
-        chezmoi update --apply --force || true
+    if [ -d "${DOTFILES_DIR}/.git" ]; then
+        git -C "$DOTFILES_DIR" pull --ff-only >/dev/null 2>&1 || true
+        chezmoi apply --force || true
     else
-        chezmoi init --apply --force https://github.com/sebastienrousseau/dotfiles.git || true
+        chezmoi init --source "$DOTFILES_DIR" --apply --force https://github.com/sebastienrousseau/dotfiles.git || true
     fi
 fi
 
 if command -v mise >/dev/null 2>&1; then
     mise trust --all >/dev/null 2>&1 || true
-    if [ -f "${CHEZMOI_DIR}/mise.toml" ]; then
-        (cd "$CHEZMOI_DIR" && mise trust && mise install --yes) || true
+    if [ -f "${DOTFILES_DIR}/mise.toml" ]; then
+        (cd "$DOTFILES_DIR" && mise trust && mise install --yes) || true
     fi
     mise install --yes || true
 fi

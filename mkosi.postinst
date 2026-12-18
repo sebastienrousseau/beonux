@@ -30,7 +30,7 @@ chmod 0440 "${ROOT}/etc/sudoers.d/10-wheel"
 # 3b. Provision default dev/live user 'beonux' (password: beonux) in wheel/video/input/audio/render
 BEONUX_HASH="$(openssl passwd -6 beonux)"
 if ! grep -q '^beonux:' "${ROOT}/etc/passwd"; then
-    echo "beonux:x:1000:1000:Beonux User:/home/beonux:/usr/bin/bash" >> "${ROOT}/etc/passwd"
+    echo "beonux:x:1000:1000:Beonux User:/home/beonux:/usr/bin/zsh" >> "${ROOT}/etc/passwd"
 fi
 if ! grep -q '^beonux:' "${ROOT}/etc/group"; then
     echo "beonux:x:1000:" >> "${ROOT}/etc/group"
