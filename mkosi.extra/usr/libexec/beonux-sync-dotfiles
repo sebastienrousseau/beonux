@@ -6,6 +6,56 @@ set -euo pipefail
 DOTFILES_DIR="${HOME}/.dotfiles"
 SEED_DIR="/usr/share/beonux/dotfiles"
 
+enforce_beonux_theme() {
+    # Ensure Beonux icon theme and Fold wallpapers are never clobbered by dotfiles
+    python3 - <<'PY' >/dev/null 2>&1 || true
+import json, os
+
+cfg_dms = os.path.expanduser("~/.config/dms")
+os.makedirs(cfg_dms, exist_ok=True)
+
+settings_path = os.path.join(cfg_dms, "settings.json")
+try:
+    with open(settings_path) as f:
+        s = json.load(f)
+except Exception:
+    s = {}
+s["iconThemeDark"] = "Beonux"
+s["iconThemeLight"] = "Beonux"
+s["iconThemePerMode"] = False
+with open(settings_path, "w") as f:
+    json.dump(s, f, indent=2)
+
+session_path = os.path.join(cfg_dms, "session.json")
+try:
+    with open(session_path) as f:
+        sess = json.load(f)
+except Exception:
+    sess = {}
+sess["perModeWallpaper"] = True
+sess["wallpaperPath"] = "/usr/share/beonux/wallpapers/beonux-dark.png"
+sess["wallpaperPathDark"] = "/usr/share/beonux/wallpapers/beonux-dark.png"
+sess["wallpaperPathLight"] = "/usr/share/beonux/wallpapers/beonux-light.png"
+with open(session_path, "w") as f:
+    json.dump(sess, f, indent=2)
+PY
+
+    for gtk_dir in "${HOME}/.config/gtk-3.0" "${HOME}/.config/gtk-4.0"; do
+        ini="${gtk_dir}/settings.ini"
+        if [ -f "$ini" ]; then
+            if grep -q '^gtk-icon-theme-name=' "$ini"; then
+                sed -i 's/^gtk-icon-theme-name=.*/gtk-icon-theme-name=Beonux/' "$ini"
+            else
+                printf '\ngtk-icon-theme-name=Beonux\n' >> "$ini"
+            fi
+        fi
+    done
+
+    if command -v gsettings >/dev/null 2>&1; then
+        gsettings set org.gnome.desktop.interface icon-theme 'Beonux' >/dev/null 2>&1 || true
+    fi
+}
+
 # 1. Immediately seed ~/.dotfiles (expected by .chezmoi.toml.tmpl), link `dot`,
 #    and run `chezmoi init --apply --force` (works 100% offline).
 if [ ! -d "$DOTFILES_DIR" ] && [ -d "$SEED_DIR" ]; then
@@ -23,6 +73,7 @@ if [ -d "$DOTFILES_DIR" ]; then
     if command -v chezmoi >/dev/null 2>&1; then
         chezmoi init --source "$DOTFILES_DIR" --apply --force || true
     fi
+    enforce_beonux_theme
 fi
 
 # 2. Check network for live updates, mise runtimes, and Flatpak apps.
@@ -46,6 +97,7 @@ if command -v chezmoi >/dev/null 2>&1; then
     else
         chezmoi init --source "$DOTFILES_DIR" --apply --force https://github.com/sebastienrousseau/dotfiles.git || true
     fi
+    enforce_beonux_theme
 fi
 
 if command -v mise >/dev/null 2>&1; then

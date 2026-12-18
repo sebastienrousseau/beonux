@@ -24,6 +24,7 @@ DShapeHero {
     StyledTextMetrics {
         id: titleMetrics
         text: "beonux " + root.version
+        font.family: "beonux Display"
         font.pixelSize: root.titleBaseSize
         font.weight: Theme.fontWeightBold
     }
@@ -48,6 +49,7 @@ DShapeHero {
 
                 StyledText {
                     text: "beonux"
+                    font.family: "beonux Display"
                     font.pixelSize: root.titleSize
                     font.weight: Theme.fontWeightBold
                     color: root.contentColor
@@ -55,6 +57,7 @@ DShapeHero {
 
                 StyledText {
                     text: root.version
+                    font.family: "beonux Display"
                     font.pixelSize: root.titleSize
                     font.weight: Theme.fontWeightBold
                     color: root.accentColor
