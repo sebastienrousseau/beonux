@@ -71,18 +71,18 @@ def render_wallpaper(width: int, height: int, mode: str, out_path: str):
     # 5 Golden-Ratio-tiered architectural monolith blades (back -> front):
     # Radii / offsets follow strict geometric progression in powers of 1/PHI,
     # and fan angles step by Golden-Angle harmonics (90 / PHI^k degrees).
-    base_span = max(half_w, half_h) * 1.18
+    base_span = max(half_w, half_h) * 1.16
     blades = [
         # (angle_deg, offset_ratio, curvature_k, bevel_scale, shadow_scale, rim_peak_v)
         None,
         # Blade 1 (deepest background monolith — anchored near right Golden Section)
-        (-38.20,  base_span * (INV_PHI2 + INV_PHI3 * 0.65), -0.28 * GOLDEN_B * 2.2, 0.0070, 0.24 * PHI,  0.14),
+        (-38.20,  base_span * (INV_PHI2 + INV_PHI3 * 0.65), -0.28 * GOLDEN_B * 2.2, 0.0028, 0.11 * PHI,  0.14),
         # Blade 2 (secondary terrace — separated by phi^-1)
-        (-30.00,  base_span * (INV_PHI3 * 0.85),            -0.36 * GOLDEN_B * 2.4, 0.0078, 0.24,        0.02),
-        # Blade 3 (hero central Golden-Section monolith — passes through exact golden balance)
-        (-22.50, -base_span * (INV_PHI3 * 0.45),            -0.42 * GOLDEN_B * 2.5, 0.0086, 0.24 * INV_PHI * 1.45, -0.08),
+        (-30.00,  base_span * (INV_PHI3 * 0.85),            -0.36 * GOLDEN_B * 2.4, 0.0031, 0.10,        0.02),
+        # Blade 3 (hero central Golden-Section monolith — crisp gilt/periwinkle ridge)
+        (-22.50, -base_span * (INV_PHI3 * 0.45),            -0.42 * GOLDEN_B * 2.5, 0.0034, 0.09 * INV_PHI * 1.45, -0.08),
         # Blade 4 (foreground terrace — framing upper-left golden section)
-        (-14.60, -base_span * (INV_PHI2 + INV_PHI3 * 0.35), -0.35 * GOLDEN_B * 2.3, 0.0076, 0.24 * INV_PHI * 1.25, -0.20),
+        (-14.60, -base_span * (INV_PHI2 + INV_PHI3 * 0.35), -0.35 * GOLDEN_B * 2.3, 0.0030, 0.08 * INV_PHI * 1.25, -0.20),
     ]
 
     if mode == "dark":
@@ -96,9 +96,9 @@ def render_wallpaper(width: int, height: int, mode: str, out_path: str):
             (np.array([0.0090, 0.0080, 0.0200]), np.array([0.0380, 0.0340, 0.0820]), np.array([0.1150, 0.1250, 0.2650]), np.array([0.620, 0.650, 0.960])),
             (np.array([0.0065, 0.0060, 0.0155]), np.array([0.0280, 0.0250, 0.0640]), np.array([0.0820, 0.0940, 0.2100]), np.array([0.520, 0.560, 0.880])),
         ]
-        rim_strength = 0.72
-        shadow_depth = 0.90
-        grain_sigma = 0.0047
+        rim_strength = 0.88
+        shadow_depth = 0.94
+        grain_sigma = 0.0032
     else:
         # Beonux Porcelain Fold Studio (linear RGB: surface-page #F2ECE3, periwinkle #B4BCCE, gilt #8A6526, umber #6A5040)
         bg_top = np.array([0.880, 0.835, 0.770], dtype=np.float32)
@@ -110,9 +110,9 @@ def render_wallpaper(width: int, height: int, mode: str, out_path: str):
             (np.array([0.500, 0.390, 0.250]), np.array([0.855, 0.775, 0.655]), np.array([0.965, 0.925, 0.855]), np.array([1.000, 0.990, 0.965])),
             (np.array([0.440, 0.370, 0.310]), np.array([0.810, 0.745, 0.665]), np.array([0.940, 0.895, 0.835]), np.array([1.000, 0.988, 0.960])),
         ]
-        rim_strength = 0.60
-        shadow_depth = 0.60
-        grain_sigma = 0.0047
+        rim_strength = 0.78
+        shadow_depth = 0.70
+        grain_sigma = 0.0032
 
     # Base canvas with Golden Section diagonal studio lighting
     bg_grad = np.clip(INV_PHI * ny + INV_PHI2 * nx, 0.0, 1.0)[..., None]
@@ -153,22 +153,22 @@ def render_wallpaper(width: int, height: int, mode: str, out_path: str):
         shadow_atten = 1.0 - shadow_depth * (INV_PHI * soft_shadow + INV_PHI2 * tight_ao)
         canvas = np.where(outside[..., None], canvas * shadow_atten[..., None], canvas)
 
-        # 2. Resolution-independent 1.35px anti-aliased edge
-        px_size = 1.35 / scale
+        # 2. Resolution-independent 1.05px crisp anti-aliased edge
+        px_size = 1.05 / scale
         alpha = np.clip((sd + px_size) / (2.0 * px_size), 0.0, 1.0)
         alpha = alpha * alpha * (3.0 - 2.0 * alpha)
 
-        # 3. Sculptural chiaroscuro face lighting
+        # 3. Sculptural chiaroscuro face lighting (crisp architectural falloff)
         dist_in = np.maximum(sd, 0.0)
         key_light = np.clip(
-            0.16 + 0.84 * np.exp(-dist_in / (0.42 * PHI)) * np.clip(0.82 - 0.52 * V, 0.14, 1.0),
+            0.14 + 0.86 * np.exp(-dist_in / (0.24 * PHI)) * np.clip(0.84 - 0.50 * V, 0.14, 1.0),
             0.0,
             1.0,
         )
         plane_rgb = c_shadow * (1.0 - key_light[..., None]) + c_lit * key_light[..., None]
 
-        # Soft sculptural bounce aligned to Golden Section peak
-        bounce_t = (np.exp(-dist_in / (0.14 * PHI)) * np.exp(-((V - rim_v_peak) ** 2) / (0.38 * PHI)))[..., None]
+        # Crisp sculptural bounce aligned to Golden Section peak
+        bounce_t = (np.exp(-dist_in / (0.075 * PHI)) * np.exp(-((V - rim_v_peak) ** 2) / (0.28 * PHI)))[..., None]
         plane_rgb = plane_rgb * (1.0 - 0.56 * bounce_t) + c_bounce * (0.56 * bounce_t)
 
         # 4. Precision 3D chamfered bevel specular rim highlight
