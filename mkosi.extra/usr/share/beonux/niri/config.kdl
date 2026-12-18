@@ -85,8 +85,8 @@ environment {
     QT_QPA_PLATFORM "wayland"
     SDL_VIDEODRIVER "wayland"
     TERMINAL "kitty"
-    EDITOR "hx"
-    VISUAL "hx"
+    EDITOR "nvim"
+    VISUAL "nvim"
 }
 
 // Launch Golden Ratio Beonux wallpaper and rootless XWayland on startup (dms.service starts via graphical-session.target)
