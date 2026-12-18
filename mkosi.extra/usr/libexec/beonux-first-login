@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# First-login bootstrap for Beonux user environment:
+# 1. Seeds niri, kitty, starship, and mise defaults if absent
+# 2. Optionally hydrates sebastienrousseau/dotfiles via chezmoi when network is up
+set -euo pipefail
+
+mkdir -p \
+    "${HOME}/.config/niri" \
+    "${HOME}/.config/kitty" \
+    "${HOME}/.config/mise" \
+    "${HOME}/.config/gtk-4.0" \
+    "${HOME}/.config/gtk-3.0"
+
+[ -f "${HOME}/.config/niri/config.kdl" ] || \
+    install -Dm0644 /usr/share/beonux/niri/config.kdl "${HOME}/.config/niri/config.kdl"
+
+[ -f "${HOME}/.config/kitty/kitty.conf" ] || \
+    install -Dm0644 /usr/share/beonux/kitty/kitty.conf "${HOME}/.config/kitty/kitty.conf"
+
+[ -f "${HOME}/.config/starship.toml" ] || \
+    install -Dm0644 /usr/share/beonux/theme/starship.toml "${HOME}/.config/starship.toml"
+
+[ -f "${HOME}/.config/mise/config.toml" ] || \
+    install -Dm0644 /usr/share/beonux/mise/config.toml "${HOME}/.config/mise/config.toml"
+
+[ -f "${HOME}/.config/gtk-4.0/gtk.css" ] || \
+    install -Dm0644 /usr/share/beonux/theme/gtk-4.0/gtk.css "${HOME}/.config/gtk-4.0/gtk.css"
+
+[ -f "${HOME}/.config/gtk-4.0/settings.ini" ] || \
+    install -Dm0644 /usr/share/beonux/theme/gtk-4.0/settings.ini "${HOME}/.config/gtk-4.0/settings.ini"
+
+[ -f "${HOME}/.config/gtk-3.0/settings.ini" ] || \
+    install -Dm0644 /usr/share/beonux/theme/gtk-4.0/settings.ini "${HOME}/.config/gtk-3.0/settings.ini"

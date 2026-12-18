@@ -1,0 +1,9 @@
+[Unit]
+Description=Seed default Beonux niri, kitty, starship, and mise configuration on first login
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/beonux-first-login
+
+[Install]
+WantedBy=default.target

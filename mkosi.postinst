@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="${BUILDROOT:?BUILDROOT must be set by mkosi}"
+
+# 1. Enforce memory-safe sudo-rs symlinks (C sudo is omitted from the image)
+if [ -x "${ROOT}/usr/bin/sudo-rs" ]; then
+    ln -sf sudo-rs "${ROOT}/usr/bin/sudo"
+fi
+if [ -x "${ROOT}/usr/bin/visudo-rs" ]; then
+    ln -sf visudo-rs "${ROOT}/usr/bin/visudo"
+fi
+
+# 2. Wire dux-greeter into greetd if present in the image
+if [ -x "${ROOT}/usr/bin/dux-greeter" ]; then
+    cat >"${ROOT}/etc/greetd/config.toml" <<'EOF'
+[terminal]
+vt = 1
+
+[default_session]
+command = "dux-greeter --compositor niri"
+user = "greeter"
+EOF
+fi
+
+# 3. Ensure Beonux CLI & first-login bootstrap are executable + sudoers perms
+chmod 0755 "${ROOT}/usr/bin/beonux-ctl" "${ROOT}/usr/libexec/beonux-first-login"
+chmod 0440 "${ROOT}/etc/sudoers.d/10-wheel"
+
+# 3b. Provision default dev/live user 'beonux' (password: beonux) in wheel/video/input/audio/render
+BEONUX_HASH="$(openssl passwd -6 beonux)"
+if ! grep -q '^beonux:' "${ROOT}/etc/passwd"; then
+    echo "beonux:x:1000:1000:Beonux User:/home/beonux:/usr/bin/bash" >> "${ROOT}/etc/passwd"
+fi
+if ! grep -q '^beonux:' "${ROOT}/etc/group"; then
+    echo "beonux:x:1000:" >> "${ROOT}/etc/group"
+fi
+if ! grep -q '^beonux:' "${ROOT}/etc/shadow"; then
+    echo "beonux:${BEONUX_HASH}:19800:0:99999:7:::" >> "${ROOT}/etc/shadow"
+fi
+for grp in wheel video input audio render; do
+    if grep -q "^${grp}:" "${ROOT}/etc/group"; then
+        sed -i -E "/^${grp}:/ { /(:|,)beonux(,|$)/! s/(:[^:]*:[^:]*:)$/\1beonux/; /(:|,)beonux(,|$)/! s/(:[^:]*:[^:]*:[^:]+)$/\1,beonux/; }" "${ROOT}/etc/group"
+    fi
+done
+
+# 4. Enable core Beonux systemd services inside the target image
+systemctl --root="${ROOT}" enable \
+    greetd.service \
+    systemd-networkd.service \
+    systemd-resolved.service \
+    iwd.service \
+    bluetooth.service \
+    nftables.service \
+    apparmor.service \
+    ntpd-rs.service \
+    power-profiles-daemon.service \
+    ananicy-cpp.service \
+    systemd-bless-boot.service \
+    systemd-sysupdate.timer \
+    systemd-repart.service || true
+
+systemctl --root="${ROOT}" --global enable beonux-seed-config.service || true
+
+# 5. Explicitly disable insecure, redundant, or tty1-conflicting services
+systemctl --root="${ROOT}" disable systemd-timesyncd.service sshd.service getty@tty1.service 2>/dev/null || true
+systemctl --root="${ROOT}" set-default graphical.target || true
+
+# 6. Write Beonux os-release metadata
+cat >"${ROOT}/usr/lib/os-release" <<EOF
+NAME="Beonux"
+PRETTY_NAME="Beonux Linux"
+ID=beonux
+ID_LIKE=arch
+ANSI_COLOR="38;2;10;132;255"
+HOME_URL="https://beonux.org/"
+DOCUMENTATION_URL="https://github.com/sebastienrousseau/beonux"
+SUPPORT_URL="https://github.com/sebastienrousseau/beonux/issues"
+BUG_REPORT_URL="https://github.com/sebastienrousseau/beonux/issues"
+IMAGE_ID="${IMAGE_ID:-beonux}"
+IMAGE_VERSION="${IMAGE_VERSION:-0.1.0}"
+EOF

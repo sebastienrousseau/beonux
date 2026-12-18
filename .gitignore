@@ -1,0 +1,30 @@
+# mkosi build artifacts & caches
+mkosi.output/
+mkosi.builddir/
+mkosi.cache/
+mkosi.key
+mkosi.crt
+mkosi.passphrase
+*.raw
+*.raw.zst
+*.raw.xz
+*.efi
+*.img
+*.iso
+*.sig
+*.gpg
+
+# Local PKGBUILD / repo build output
+packages/**/pkg/
+packages/**/src/
+packages/**/*.pkg.tar.zst
+packages/**/*.pkg.tar.zst.sig
+mkosi.localrepo/
+
+# Rust build artifacts
+target/
+
+# OS / Editor
+.DS_Store
+*.swp
+*~

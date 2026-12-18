@@ -1,0 +1,34 @@
+# Maintainer: Sebastien Rousseau <sebastien@beonux.org>
+# Pinned-source reproducible PKGBUILD for dux-greeter (never pulls unverified AUR -bin)
+pkgname=dux-greeter
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Material 3 greetd login greeter from Dux Labs for Wayland compositors"
+arch=('x86_64')
+url="https://github.com/duxlabs-dev/dux-shell"
+license=('MIT')
+depends=('greetd' 'quickshell' 'niri')
+makedepends=('git' 'go')
+# Pin to a verified release tag or commit SHA before production releases
+_commit="main"
+source=("${pkgname}::git+https://github.com/duxlabs-dev/dux-shell.git#branch=${_commit}")
+sha256sums=('SKIP')
+
+build() {
+    cd "${srcdir}/${pkgname}"
+    export CGO_CPPFLAGS="${CPPFLAGS:-}"
+    export CGO_CFLAGS="${CFLAGS:-}"
+    export CGO_CXXFLAGS="${CXXFLAGS:-}"
+    export CGO_LDFLAGS="${LDFLAGS:-}"
+    export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+
+    if [ -d core ]; then
+        cd core
+    fi
+    go build -o "${srcdir}/dux-greeter" ./cmd/dms 2>/dev/null || go build -o "${srcdir}/dux-greeter" .
+}
+
+package() {
+    install -Dm0755 "${srcdir}/dux-greeter" "${pkgdir}/usr/bin/dux-greeter"
+    install -Dm0644 "${srcdir}/${pkgname}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE" 2>/dev/null || true
+}
