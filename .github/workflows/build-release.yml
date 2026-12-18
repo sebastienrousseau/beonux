@@ -65,7 +65,7 @@ jobs:
           fi
           VERSION="${GITHUB_REF_NAME#v}"
           if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
-            VERSION="0.1.0-dev.${GITHUB_RUN_NUMBER}"
+            VERSION="0.0.1-dev.${GITHUB_RUN_NUMBER}"
           fi
           mkdir -p mkosi.localrepo
           "$MKOSI" genkey
