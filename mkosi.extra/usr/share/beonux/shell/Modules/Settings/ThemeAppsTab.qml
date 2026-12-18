@@ -93,7 +93,7 @@ Item {
 
                 SettingsRow {
                     body: StyledText {
-                        text: I18n.tr('Generate baseline GTK3/4, QT5/QT6, or qtengine configurations to follow DMS colors (only qt6ct requires qt6ct-kde). Only needed once.<br /><br />It is recommended to configure %1 prior to applying GTK themes.', 'app theming help text, %1 is a link to adw-gtk3').arg(`<a href="https://duxlabs.dev/docs/dms/application-themes#gtk-applications" style="text-decoration:none; color:${Theme.primary};">adw-gtk3</a>`)
+                        text: I18n.tr('Generate baseline GTK3/4, QT5/QT6, or qtengine configurations to follow Beonux Dusk & Porcelain colors. Only needed once.<br /><br />It is recommended to configure %1 prior to applying GTK themes.', 'app theming help text, %1 is a link to adw-gtk3').arg(`<a href="https://github.com/sebastienrousseau/beonux/blob/main/docs/DESIGN-SYSTEM.md" style="text-decoration:none; color:${Theme.primary};">adw-gtk3</a>`)
                         textFormat: Text.RichText
                         linkColor: Theme.primary
                         onLinkActivated: url => Qt.openUrlExternally(url)
@@ -480,7 +480,7 @@ Item {
                     tags: ["matugen", "neovim", "terminal", "template"]
                     settingKey: "matugenTemplateNeovim"
                     text: "neovim"
-                    description: root.getTemplateDescription("nvim", I18n.tr("Required plugin: %1", "%1 is a repository URL").arg("https://github.com/duxlabs-dev/base46"))
+                    description: root.getTemplateDescription("nvim", I18n.tr("Beonux Dusk / Porcelain Neovim theme via %1").arg("https://github.com/sebastienrousseau/dotfiles"))
                     descriptionColor: root.getTemplateDescriptionColor("nvim")
                     checked: SettingsData.matugenTemplateNeovim
                     onToggled: checked => SettingsData.set("matugenTemplateNeovim", checked)

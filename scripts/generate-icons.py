@@ -513,6 +513,177 @@ SYMBOLICS = {
         <polyline points="7.8 11.5 12 15.7 16.2 11.5"/>
         <path d="M 5 17.5 V 18.5 C 5 19.1 5.4 19.5 6 19.5 H 18 C 18.6 19.5 19 19.1 19 18.5 V 17.5"/>
     """,
+    "folder-desktop-symbolic": """
+        <rect x="3.5" y="5" width="17" height="11" rx="1.5"/>
+        <line x1="8" y1="19" x2="16" y2="19"/>
+    """,
+    "folder-music-symbolic": """
+        <path d="M 9 16.5 V 7.5 L 18 6 V 15"/>
+        <circle cx="7" cy="16.5" r="2"/>
+        <circle cx="16" cy="15" r="2"/>
+    """,
+    "folder-pictures-symbolic": """
+        <rect x="3.5" y="5" width="17" height="14" rx="2"/>
+        <circle cx="8.5" cy="9.5" r="1.4"/>
+        <polyline points="4.5 17 9.5 12 13 15 15.5 13 19.5 17"/>
+    """,
+    "folder-videos-symbolic": """
+        <rect x="3.5" y="5.5" width="17" height="13" rx="2"/>
+        <polygon points="10 9.2 15.5 12 10 14.8"/>
+    """,
+    "user-trash-symbolic": """
+        <line x1="5" y1="7" x2="19" y2="7"/>
+        <path d="M 7 7 V 18.5 C 7 19.3 7.7 20 8.5 20 H 15.5 C 16.3 20 17 19.3 17 18.5 V 7"/>
+        <path d="M 9.5 7 V 5 C 9.5 4.4 9.9 4 10.5 4 H 13.5 C 14.1 4 14.5 4.4 14.5 5 V 7"/>
+    """,
+    "battery-full-symbolic": """
+        <rect x="3" y="7" width="16" height="10" rx="2"/>
+        <line x1="21" y1="10" x2="21" y2="14"/>
+        <rect x="5.5" y="9.5" width="11" height="5" rx="0.8" fill="currentColor" stroke="none"/>
+    """,
+    "battery-good-symbolic": """
+        <rect x="3" y="7" width="16" height="10" rx="2"/>
+        <line x1="21" y1="10" x2="21" y2="14"/>
+        <rect x="5.5" y="9.5" width="7.5" height="5" rx="0.8" fill="currentColor" stroke="none"/>
+    """,
+    "battery-low-symbolic": """
+        <rect x="3" y="7" width="16" height="10" rx="2"/>
+        <line x1="21" y1="10" x2="21" y2="14"/>
+        <rect x="5.5" y="9.5" width="3.5" height="5" rx="0.8" fill="currentColor" stroke="none"/>
+    """,
+    "audio-volume-muted-symbolic": """
+        <polygon points="4.5 9.5 8.5 9.5 13 5.5 13 18.5 8.5 14.5 4.5 14.5"/>
+        <line x1="16.5" y1="9.5" x2="20.5" y2="14.5"/>
+        <line x1="20.5" y1="9.5" x2="16.5" y2="14.5"/>
+    """,
+    "display-brightness-symbolic": """
+        <circle cx="12" cy="12" r="4"/>
+        <line x1="12" y1="3.5" x2="12" y2="5.5"/>
+        <line x1="12" y1="18.5" x2="12" y2="20.5"/>
+        <line x1="3.5" y1="12" x2="5.5" y2="12"/>
+        <line x1="18.5" y1="12" x2="20.5" y2="12"/>
+        <line x1="6" y1="6" x2="7.5" y2="7.5"/>
+        <line x1="16.5" y1="16.5" x2="18" y2="18"/>
+        <line x1="6" y1="18" x2="7.5" y2="16.5"/>
+        <line x1="16.5" y1="7.5" x2="18" y2="6"/>
+    """,
+    "system-lock-screen-symbolic": """
+        <rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/>
+        <path d="M 8.5 10.5 V 7.5 C 8.5 5.6 10.1 4 12 4 C 13.9 4 15.5 5.6 15.5 7.5 V 10.5"/>
+    """,
+    "system-shutdown-symbolic": """
+        <line x1="12" y1="4" x2="12" y2="11"/>
+        <path d="M 7.2 6.8 A 7.5 7.5 0 1 0 16.8 6.8"/>
+    """,
+    "system-reboot-symbolic": """
+        <path d="M 18.5 12 A 6.5 6.5 0 1 1 16.6 7.4"/>
+        <polyline points="17 4 17.5 7.8 13.7 8.3"/>
+    """,
+    "system-search-symbolic": """
+        <circle cx="10.5" cy="10.5" r="6"/>
+        <line x1="15" y1="15" x2="19.5" y2="19.5"/>
+    """,
+    "preferences-system-symbolic": """
+        <circle cx="12" cy="12" r="3"/>
+        <circle cx="12" cy="12" r="7.5" stroke-dasharray="2.5 2.2"/>
+    """,
+    "software-update-available-symbolic": """
+        <path d="M 12 4 L 18.5 7.5 V 13 C 18.5 16.8 15.6 19.6 12 20.5 C 8.4 19.6 5.5 16.8 5.5 13 V 7.5 Z"/>
+        <polyline points="9 12.5 12 9.5 15 12.5"/>
+        <line x1="12" y1="9.5" x2="12" y2="15.5"/>
+    """,
+    "emblem-ok-symbolic": """
+        <circle cx="12" cy="12" r="8.5"/>
+        <polyline points="8.5 12.2 11 14.8 15.8 9.5"/>
+    """,
+    "dialog-warning-symbolic": """
+        <polygon points="12 4 20.5 19 3.5 19"/>
+        <line x1="12" y1="9.5" x2="12" y2="14"/>
+        <circle cx="12" cy="16.8" r="0.8" fill="currentColor" stroke="none"/>
+    """,
+    "dialog-error-symbolic": """
+        <circle cx="12" cy="12" r="8.5"/>
+        <line x1="9" y1="9" x2="15" y2="15"/>
+        <line x1="15" y1="9" x2="9" y2="15"/>
+    """,
+    "media-playback-start-symbolic": """
+        <polygon points="8 6 18 12 8 18"/>
+    """,
+    "media-playback-pause-symbolic": """
+        <line x1="9" y1="6.5" x2="9" y2="17.5"/>
+        <line x1="15" y1="6.5" x2="15" y2="17.5"/>
+    """,
+    "media-skip-forward-symbolic": """
+        <polygon points="5.5 7 13.5 12 5.5 17"/>
+        <line x1="17" y1="7" x2="17" y2="17"/>
+    """,
+    "media-skip-backward-symbolic": """
+        <polygon points="18.5 7 10.5 12 18.5 17"/>
+        <line x1="7" y1="7" x2="7" y2="17"/>
+    """,
+    "utilities-terminal-symbolic": """
+        <rect x="3.5" y="5" width="17" height="14" rx="2"/>
+        <polyline points="7.5 9.5 10.5 12 7.5 14.5"/>
+        <line x1="12.5" y1="14.5" x2="16" y2="14.5"/>
+    """,
+    "edit-copy-symbolic": """
+        <rect x="8.5" y="8.5" width="10.5" height="11.5" rx="1.5"/>
+        <path d="M 15 8.5 V 5.5 C 15 4.7 14.3 4 13.5 4 H 6.5 C 5.7 4 5 4.7 5 5.5 V 14.5 C 5 15.3 5.7 16 6.5 16 H 8.5"/>
+    """,
+    "view-refresh-symbolic": """
+        <path d="M 18.5 12 A 6.5 6.5 0 1 1 16.6 7.4"/>
+        <polyline points="17 4 17.5 7.8 13.7 8.3"/>
+    """,
+    "window-close-symbolic": """
+        <line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/>
+        <line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/>
+    """,
+    "list-add-symbolic": """
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+    """,
+    "list-remove-symbolic": """
+        <line x1="5" y1="12" x2="19" y2="12"/>
+    """,
+    "go-previous-symbolic": """
+        <polyline points="14.5 6 8.5 12 14.5 18"/>
+    """,
+    "go-next-symbolic": """
+        <polyline points="9.5 6 15.5 12 9.5 18"/>
+    """,
+    "go-up-symbolic": """
+        <polyline points="6 14.5 12 8.5 18 14.5"/>
+    """,
+    "go-down-symbolic": """
+        <polyline points="6 9.5 12 15.5 18 9.5"/>
+    """,
+    "notifications-symbolic": """
+        <path d="M 6.5 15.5 V 10.5 C 6.5 7.5 8.9 5 12 5 C 15.1 5 17.5 7.5 17.5 10.5 V 15.5 L 19 17.5 H 5 Z"/>
+        <path d="M 10 17.5 C 10 18.6 10.9 19.5 12 19.5 C 13.1 19.5 14 18.6 14 17.5"/>
+    """,
+    "avatar-default-symbolic": """
+        <circle cx="12" cy="8.5" r="3.5"/>
+        <path d="M 5.5 19.5 C 5.5 16.2 8.4 14 12 14 C 15.6 14 18.5 16.2 18.5 19.5"/>
+    """,
+    "eye-open-symbolic": """
+        <path d="M 3.5 12 C 5.8 7.8 8.7 6 12 6 C 15.3 6 18.2 7.8 20.5 12 C 18.2 16.2 15.3 18 12 18 C 8.7 18 5.8 16.2 3.5 12 Z"/>
+        <circle cx="12" cy="12" r="2.6"/>
+    """,
+    "starred-symbolic": """
+        <polygon points="12 4.5 14.3 9.4 19.6 10.1 15.8 13.8 16.7 19.1 12 16.6 7.3 19.1 8.2 13.8 4.4 10.1 9.7 9.4"/>
+    """,
+    "network-wired-symbolic": """
+        <rect x="4.5" y="4.5" width="15" height="11" rx="1.5"/>
+        <line x1="12" y1="15.5" x2="12" y2="19.5"/>
+        <line x1="7.5" y1="19.5" x2="16.5" y2="19.5"/>
+    """,
+    "input-keyboard-symbolic": """
+        <rect x="3" y="6.5" width="18" height="11" rx="2"/>
+        <line x1="6.5" y1="10" x2="8.5" y2="10"/>
+        <line x1="11" y1="10" x2="13" y2="10"/>
+        <line x1="15.5" y1="10" x2="17.5" y2="10"/>
+        <line x1="8" y1="14" x2="16" y2="14"/>
+    """,
 }
 
 

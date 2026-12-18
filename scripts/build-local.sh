@@ -20,7 +20,13 @@ if [ "$(uname -s)" = "Darwin" ]; then
 fi
 
 cd "$ROOT_DIR"
-mkdir -p mkosi.localrepo
+mkdir -p mkosi.localrepo mkosi.extra/usr/local/bin
+
+if command -v cargo >/dev/null 2>&1; then
+    echo "[beonux] Building native Rust beonux-ctl..."
+    cargo build --release --manifest-path cli/beonux-ctl/Cargo.toml
+    install -Dm0755 cli/beonux-ctl/target/release/beonux-ctl mkosi.extra/usr/local/bin/beonux-ctl
+fi
 
 if [ ! -f mkosi.key ] || [ ! -f mkosi.crt ]; then
     echo "[beonux] Generating ephemeral local signing keypair for dev UKI/verity..."

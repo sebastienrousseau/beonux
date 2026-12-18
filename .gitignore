@@ -25,6 +25,7 @@ mkosi.localrepo/
 
 # Rust build artifacts
 target/
+mkosi.extra/usr/local/bin/beonux-ctl
 
 # OS / Editor
 .DS_Store
