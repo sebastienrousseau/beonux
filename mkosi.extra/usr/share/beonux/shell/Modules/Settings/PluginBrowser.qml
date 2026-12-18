@@ -783,7 +783,7 @@ RegistryBrowserWindow {
     }
 
     function thirdPartyWarning() {
-        return I18n.tr("Third-party plugins are created by the community and are not officially supported by %1.\n\nThese plugins may pose security and privacy risks - install at your own risk.", "third-party plugin warning, %1 is the product name").arg("Dux Modular Shell");
+        return I18n.tr("Third-party plugins are created by the community and are not officially supported by %1.\n\nThese plugins may pose security and privacy risks - install at your own risk.", "third-party plugin warning, %1 is the product name").arg("Beonux Shell");
     }
 
     function setThirdPartyVisible(show) {

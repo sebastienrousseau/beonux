@@ -692,6 +692,14 @@ Type=Fixed
             f.write(render_app_icon(name, spec, mode=mode, size=16))
         with open(os.path.join(theme_dir, "24", "apps", f"{name}.svg"), "w", encoding="utf-8") as f:
             f.write(render_app_icon(name, spec, mode=mode, size=24))
+        if name.endswith("craft") or name == "artcraft-launcher":
+            for alias in (f"ai.storyteller.{name}", f"ai.storyteller.{name}.nightly"):
+                with open(os.path.join(theme_dir, "scalable", "apps", f"{alias}.svg"), "w", encoding="utf-8") as f:
+                    f.write(render_app_icon(alias, spec, mode=mode, size=128))
+                with open(os.path.join(theme_dir, "16", "apps", f"{alias}.svg"), "w", encoding="utf-8") as f:
+                    f.write(render_app_icon(alias, spec, mode=mode, size=16))
+                with open(os.path.join(theme_dir, "24", "apps", f"{alias}.svg"), "w", encoding="utf-8") as f:
+                    f.write(render_app_icon(alias, spec, mode=mode, size=24))
 
     for name, (top, bot, glyph) in PLACES.items():
         with open(os.path.join(theme_dir, "scalable", "places", f"{name}.svg"), "w", encoding="utf-8") as f:

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Asynchronous first-login hydration for sebastienrousseau/dotfiles (chezmoi),
+# mise toolchains (from sebastienrousseau/dotfiles), and Google Chrome (Flathub).
+set -euo pipefail
+
+online=0
+for _ in $(seq 1 15); do
+    if curl -sf --max-time 2 https://github.com/sebastienrousseau/dotfiles >/dev/null 2>&1; then
+        online=1
+        break
+    fi
+    sleep 2
+done
+
+if [ "$online" -ne 1 ]; then
+    exit 0
+fi
+
+if [ ! -d "${HOME}/.local/share/chezmoi" ] && command -v chezmoi >/dev/null 2>&1; then
+    chezmoi init --apply --force https://github.com/sebastienrousseau/dotfiles.git || true
+fi
+
+if command -v mise >/dev/null 2>&1; then
+    mise trust --all >/dev/null 2>&1 || true
+    if [ -f "${HOME}/.local/share/chezmoi/mise.toml" ]; then
+        (cd "${HOME}/.local/share/chezmoi" && mise trust && mise install --yes) || true
+    fi
+    mise install --yes || true
+fi
+
+if command -v flatpak >/dev/null 2>&1 && ! flatpak info com.google.Chrome >/dev/null 2>&1; then
+    flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+    flatpak install --user -y --noninteractive flathub com.google.Chrome || true
+fi

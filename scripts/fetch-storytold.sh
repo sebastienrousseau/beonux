@@ -28,7 +28,10 @@ APPS=(
 )
 
 for repo in "${APPS[@]}"; do
-    tag="$(gh release list -R "storytold/${repo}" -L 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)"
+    tag="$(gh release list -R "storytold/${repo}" --exclude-pre-releases -L 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)"
+    if [ -z "$tag" ]; then
+        tag="$(gh release list -R "storytold/${repo}" -L 1 --json tagName --jq '.[0].tagName' 2>/dev/null || true)"
+    fi
     [ -n "$tag" ] || continue
     asset="$(gh release view "$tag" -R "storytold/${repo}" --json assets --jq '.assets[].name' 2>/dev/null | grep 'linux-x86_64\.pkg\.tar\.zst$' | head -n1 || true)"
     [ -n "$asset" ] || continue

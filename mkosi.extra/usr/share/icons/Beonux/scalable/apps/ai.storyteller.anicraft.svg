@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg-ceramic-ai.storyteller.anicraft-128" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5b23a"/>
+      <stop offset="100%" stop-color="#c98410"/>
+    </linearGradient>
+    <radialGradient id="sh-ceramic-ai.storyteller.anicraft-128" cx="50%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rm-ceramic-ai.storyteller.anicraft-128" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.24)"/>
+      <stop offset="35%" stop-color="rgba(255,255,255,0.03)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.26)"/>
+    </linearGradient>
+    <filter id="ts-ceramic-ai.storyteller.anicraft" x="-12%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="3.5" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+    <filter id="gs-ceramic-ai.storyteller.anicraft" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="1.0" stdDeviation="1.0" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <path d="M 64 10 C 111.5 10, 118 16.5, 118 64 C 118 111.5, 111.5 118, 64 118 C 16.5 118, 10 111.5, 10 64 C 10 16.5, 16.5 10, 64 10 Z" fill="url(#bg-ceramic-ai.storyteller.anicraft-128)" filter="url(#ts-ceramic-ai.storyteller.anicraft)"/>
+  <path d="M 64 10 C 111.5 10, 118 16.5, 118 64 C 118 111.5, 111.5 118, 64 118 C 16.5 118, 10 111.5, 10 64 C 10 16.5, 16.5 10, 64 10 Z" fill="url(#sh-ceramic-ai.storyteller.anicraft-128)"/>
+  <path d="M 64 11 C 110.6 11, 117 17.4, 117 64 C 117 110.6, 110.6 117, 64 117 C 17.4 117, 11 110.6, 11 64 C 11 17.4, 17.4 11, 64 11 Z" fill="none" stroke="url(#rm-ceramic-ai.storyteller.anicraft-128)" stroke-width="1.4"/>
+  <g transform="translate(33.40 33.40) scale(2.55)" color="#ffffff" stroke="#ffffff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" filter="url(#gs-ceramic-ai.storyteller.anicraft)">
+    <circle cx="9" cy="14" r="3.5" fill="rgba(255,255,255,0.20)"/>
+            <circle cx="14.5" cy="9.5" r="4" fill="rgba(255,255,255,0.20)"/>
+  </g>
+</svg>

@@ -53,9 +53,21 @@ Generated at build time and provisioned on target disks by `systemd-repart`:
 
 ## 4. Phased Implementation Roadmap
 
-- **Phase 0 (Done):** Repository scaffolding, `mkosi` profiles (`znver4`, `x86-64-v3`, `x86-64-v4`, `nvidia`), `systemd-repart` + `dm-verity`, `systemd-sysupdate` transfers, hardening configs, `niri` + `dux-shell` + `kitty`, Rust-first userland, pinned `dux-greeter` PKGBUILD, and GitHub Actions CI.
-- **Phase 1 (Next):** First Linux/CI `mkosi` build of `beonux-znver4` and QEMU + OVMF boot verification.
-- **Phase 2:** Live `dux-greeter` + `niri` + `dux-shell` + `kitty` VirtIO-GPU session verification in QEMU.
-- **Phase 3:** Secure Boot signing, AppArmor enforcement audit, zero-open-ports check, and LUKS2+TPM2 `swtpm` boot test.
-- **Phase 4:** End-to-end `systemd-sysupdate` A/B upgrade & rollback test + live USB flasher profile for Geekom A9 bare-metal install.
-- **Phase 5:** Cold-boot & memory benchmarks (`systemd-analyze`) and signed `v0.1.0` GitHub Release.
+- **Phase 0 (Done — `feat/v0.0.1`):** Repository scaffolding (`AGENTS.md`, `SECURITY.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `docs/adr/README.md`), `mkosi` profiles (`znver4`, `x86-64-v3`, `x86-64-v4`, `nvidia`), `systemd-repart` + `dm-verity`, `systemd-sysupdate` transfers, hardening configs (`mkosi.conf`, `99-beonux-hardening.conf`), `beonux-health.service`, `niri` + `sebastienrousseau/beonux-shell` (`DMS_SHELL_DIR`) + `kitty` + `Files` (`yazi`), `storytold` Craft suite (`wordcraft`, `pdfcraft`, `gridcraft`, `deckcraft`, etc.) + Chrome/Flathub + `chezmoi`/`mise` async hydration, 4K Golden-Ratio Dusk/Porcelain Fold wallpapers, Beonux Ceramic + Symbols icons (29 apps + `ai.storyteller.*` aliases + 17 folders), and `0.0.999` -> `0.1.0` rollover tests.
+- **Phase 1 (Done — `znver4`):** Native Zen 5 `mkosi` build + QEMU/KVM + OVMF + `swtpm` + VirtIO-GPU boot verification (`dm-verity: active`, `AppArmor: Yes`, `Firewall: active`, `NTS Time: active`, `0` failed units, `0` user-session errors).
+- **Phase 2 (In Progress):** Complete `beonux-shell` visual revamp (greeter, lock screen, launcher, control centre tiles, sound theme, Plymouth BGRT).
+- **Phase 3 (M3):** HSM signing, Secure Boot enrolment, LUKS2 + TPM2 (`PCR 7` + signed `PCR 11` policy), and automated A/B `systemd-sysupdate` rollback CI test.
+- **Phase 4 (M4):** Installer (`beonux-install`), First-Run assistant (`beonux-firstrun`), 5K AVIF wallpapers, and visual screen-test CI in Dusk & Porcelain.
+- **Phase 5 (M5):** Cold-boot, idle power, frame-drop, and `systemd-analyze security` gates on Geekom A9 Max (`v0.0.N` release cadence).
+
+---
+
+## 5. Deep-Dive Asset & Content Audit (Updated 2026-12-18)
+
+| Layer | Current State | Remaining Work (Next `v0.0.N`) |
+| --- | --- | --- |
+| **Shell (`beonux-shell`)** | `DMS_SHELL_DIR=/usr/share/beonux/shell`; `ReleaseHero`, `AboutTab`, `ChangelogTab`, `SoftwareUpdatesTab`, `PluginsHubHeader`, `PluginBrowser`, `Site.qml`, `VERSION` (`0.0.1`), `CODENAME` (`Dusk`), Ceramic `b` emblem | Customize `ControlCentre`, `Dock`, `Bar`, `Lock`, and `Greeter` QML components to remove all remaining internal DMS identifiers and match Beonux Design System v2 pixel-for-pixel |
+| **Wallpapers** | 4K (`3840×2160`) crisp Golden-Ratio Dusk & Porcelain Fold PNGs (`Fill` mode, > 7:1 contrast) | Add 5K (`5120×2880`) AVIF pairs and additional curated Fold variants |
+| **Icons (`Beonux` / `Mono`)** | 29 Ceramic app icons + `ai.storyteller.*` aliases + 17 XDG folder/place icons + Symbols (`16`, `24`, `scalable`) | Expand Beonux Symbols to 220 icons (M4) and add custom glyphs for third-party apps via `beonux-iconplate` |
+| **Default Apps & Dotfiles** | `mimeapps.list` (`Chrome`, `kitty`, `Files`, `wordcraft`, `pdfcraft`, `gridcraft`, `deckcraft`), 18 `storytold` Craft apps, async `beonux-sync-dotfiles.service` (`chezmoi` + `mise` + Chrome) | Pin stable releases as `storytold` promotes nightly builds; bundle `beonux-firstrun` tour |
+| **Boot Continuity** | Kernel `quiet splash`, `greetd`, `beonux-health.service` | Add Plymouth BGRT theme (`160×2px` accent line) and 8 freedesktop 48 kHz Opus sounds |

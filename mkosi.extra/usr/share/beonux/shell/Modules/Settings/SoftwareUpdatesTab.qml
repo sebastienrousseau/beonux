@@ -419,7 +419,7 @@ Item {
         SettingsDeferred {
             SettingsCard {
                 width: parent.width
-                title: "Dux Modular Shell"
+                title: "Beonux Shell"
                 iconName: "deployed_code"
                 settingKey: "softwareUpdatesShell"
                 tags: ["dms", "shell", "version", "channel", "restart"]
@@ -455,7 +455,7 @@ Item {
                     }
                     iconName: "commit"
                     clickable: true
-                    onClicked: Qt.openUrlExternally("https://github.com/duxlabs-dev/dux-shell/commits/master")
+                    onClicked: Qt.openUrlExternally("https://github.com/sebastienrousseau/beonux-shell/commits/feat/v0.0.1")
 
                     // Drawn in the slot so it precedes the icon; trailingBadge would land after it
                     StyledText {

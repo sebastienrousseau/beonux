@@ -1,0 +1,10 @@
+[Unit]
+Description=Hydrate Beonux dotfiles (chezmoi), mise runtimes, and default browser
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/beonux-sync-dotfiles
+
+[Install]
+WantedBy=default.target
