@@ -23,21 +23,23 @@ cd "$ROOT_DIR"
 
 QEMU_ARGS=(
     "--profile=${PROFILE}"
-    "--qemu-mem=4G"
-    "--qemu-smp=4"
+    "--vmm=qemu"
+    "--ram=4G"
+    "--cpus=4"
+    "--kvm=yes"
 )
 
 if command -v swtpm >/dev/null 2>&1; then
-    QEMU_ARGS+=("--qemu-swtpm=yes")
+    QEMU_ARGS+=("--tpm=yes")
     echo "[test-vm] swtpm detected: virtual TPM 2.0 enabled."
 fi
 
 if [ "$MODE" = "--headless" ]; then
     echo "[test-vm] Booting Beonux (${PROFILE}) headless over serial console for CI regression..."
-    QEMU_ARGS+=("--qemu-gui=no")
-    timeout 180 mkosi "${QEMU_ARGS[@]}" qemu -- -nographic -serial mon:stdio
+    QEMU_ARGS+=("--console=native")
+    timeout 180 mkosi "${QEMU_ARGS[@]}" vm -- -nographic -serial mon:stdio
 else
     echo "[test-vm] Booting Beonux (${PROFILE}) with VirtIO-GPU GUI..."
-    QEMU_ARGS+=("--qemu-gui=yes")
-    mkosi "${QEMU_ARGS[@]}" qemu
+    QEMU_ARGS+=("--console=gui")
+    mkosi "${QEMU_ARGS[@]}" vm
 fi
