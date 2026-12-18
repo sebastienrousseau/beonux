@@ -1,0 +1,16 @@
+{
+  "configVersion": 8,
+  "isLightMode": false,
+  "perModeWallpaper": true,
+  "wallpaperPath": "/usr/share/beonux/wallpapers/beonux-dark.png",
+  "wallpaperPathDark": "/usr/share/beonux/wallpapers/beonux-dark.png",
+  "wallpaperPathLight": "/usr/share/beonux/wallpapers/beonux-light.png",
+  "wallpaperTransition": "fade",
+  "wallpaperTransitionDuration": 250,
+  "dockPins": [
+    "kitty.desktop",
+    "yazi.desktop",
+    "Helix.desktop",
+    "beonux-ctl.desktop"
+  ]
+}

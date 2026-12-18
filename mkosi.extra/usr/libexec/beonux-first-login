@@ -1,18 +1,27 @@
 #!/usr/bin/env bash
 # First-login bootstrap for Beonux user environment:
-# 1. Seeds niri, kitty, starship, and mise defaults if absent
-# 2. Optionally hydrates sebastienrousseau/dotfiles via chezmoi when network is up
+# 1. Seeds niri, dms, kitty, starship, fontconfig, gtk, and mise defaults if absent
+# 2. Optionally hydrates sebastienrousseau/dotfiles via chezmoi and mise tools when online
 set -euo pipefail
 
 mkdir -p \
     "${HOME}/.config/niri" \
+    "${HOME}/.config/dms" \
+    "${HOME}/.local/state/dms" \
     "${HOME}/.config/kitty" \
     "${HOME}/.config/mise" \
+    "${HOME}/.config/fontconfig/conf.d" \
     "${HOME}/.config/gtk-4.0" \
     "${HOME}/.config/gtk-3.0"
 
 [ -f "${HOME}/.config/niri/config.kdl" ] || \
     install -Dm0644 /usr/share/beonux/niri/config.kdl "${HOME}/.config/niri/config.kdl"
+
+[ -f "${HOME}/.config/dms/settings.json" ] || \
+    install -Dm0644 /usr/share/beonux/dms/settings.json "${HOME}/.config/dms/settings.json"
+
+[ -f "${HOME}/.local/state/dms/session.json" ] || \
+    install -Dm0644 /usr/share/beonux/dms/session.json "${HOME}/.local/state/dms/session.json"
 
 [ -f "${HOME}/.config/kitty/kitty.conf" ] || \
     install -Dm0644 /usr/share/beonux/kitty/kitty.conf "${HOME}/.config/kitty/kitty.conf"
@@ -23,6 +32,9 @@ mkdir -p \
 [ -f "${HOME}/.config/mise/config.toml" ] || \
     install -Dm0644 /usr/share/beonux/mise/config.toml "${HOME}/.config/mise/config.toml"
 
+[ -f "${HOME}/.config/fontconfig/conf.d/60-beonux.conf" ] || \
+    install -Dm0644 /etc/fonts/conf.d/60-beonux.conf "${HOME}/.config/fontconfig/conf.d/60-beonux.conf"
+
 [ -f "${HOME}/.config/gtk-4.0/gtk.css" ] || \
     install -Dm0644 /usr/share/beonux/theme/gtk-4.0/gtk.css "${HOME}/.config/gtk-4.0/gtk.css"
 
@@ -31,3 +43,13 @@ mkdir -p \
 
 [ -f "${HOME}/.config/gtk-3.0/settings.ini" ] || \
     install -Dm0644 /usr/share/beonux/theme/gtk-4.0/settings.ini "${HOME}/.config/gtk-3.0/settings.ini"
+
+# Hydrate dotfiles & mise tools in background if online and not yet initialized
+if [ ! -d "${HOME}/.local/share/chezmoi" ] && command -v chezmoi >/dev/null 2>&1; then
+    (
+        if curl -sf --max-time 3 https://github.com/sebastienrousseau/dotfiles >/dev/null 2>&1; then
+            chezmoi init --apply --force https://github.com/sebastienrousseau/dotfiles.git || true
+            command -v mise >/dev/null 2>&1 && mise install --yes || true
+        fi
+    ) >/dev/null 2>&1 &
+fi

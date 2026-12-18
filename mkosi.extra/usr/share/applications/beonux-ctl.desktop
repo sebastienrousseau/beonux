@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Beonux Settings
+GenericName=System Control
+Comment=Inspect Beonux OS status, security, and updates (v0.0.1)
+Exec=kitty -e sh -c 'beonux-ctl status; echo; read -r -p "Press Enter to close..." _'
+Icon=beonux-ctl
+Terminal=false
+Categories=System;Settings;
+Keywords=beonux;status;settings;verity;
