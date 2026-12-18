@@ -153,6 +153,234 @@ APPS = {
             <line x1="12" y1="6.5" x2="12" y2="17.5"/>
         """,
     },
+    "google-chrome": {
+        "hue": "Glacial Cyan-Blue (205 deg)",
+        "top": "#3a8df5",
+        "bot": "#1a5cc2",
+        "scale": 2.60,
+        "glyph": """
+            <circle cx="12" cy="12" r="6.5" fill="var(--gfill)"/>
+            <circle cx="12" cy="12" r="2.6" fill="none"/>
+            <line x1="12" y1="5.5" x2="18.2" y2="9.2"/>
+            <line x1="7.2" y1="7.8" x2="10.2" y2="13.8"/>
+            <line x1="14.2" y1="13.2" x2="11.4" y2="18.4"/>
+        """,
+    },
+    "com.google.Chrome": {
+        "hue": "Glacial Cyan-Blue (205 deg)",
+        "top": "#3a8df5",
+        "bot": "#1a5cc2",
+        "scale": 2.60,
+        "glyph": """
+            <circle cx="12" cy="12" r="6.5" fill="var(--gfill)"/>
+            <circle cx="12" cy="12" r="2.6" fill="none"/>
+            <line x1="12" y1="5.5" x2="18.2" y2="9.2"/>
+            <line x1="7.2" y1="7.8" x2="10.2" y2="13.8"/>
+            <line x1="14.2" y1="13.2" x2="11.4" y2="18.4"/>
+        """,
+    },
+    "wordcraft": {
+        "hue": "Cobalt Blue (216 deg)",
+        "top": "#3a8df5",
+        "bot": "#1a5cc2",
+        "scale": 2.55,
+        "glyph": """
+            <path d="M 6.5 4.5 H 14.5 L 18 8 V 19 C 18 19.6 17.6 20 17 20 H 6.5 C 5.9 20 5.5 19.6 5.5 19 V 5.5 C 5.5 4.9 5.9 4.5 6.5 4.5 Z" fill="var(--gfill)"/>
+            <line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/>
+            <line x1="8.5" y1="13.5" x2="15.5" y2="13.5"/>
+            <line x1="8.5" y1="16.5" x2="13" y2="16.5"/>
+        """,
+    },
+    "pdfcraft": {
+        "hue": "Terracotta Coral-Red (9 deg)",
+        "top": "#f2694b",
+        "bot": "#c23a22",
+        "scale": 2.55,
+        "glyph": """
+            <path d="M 6.5 4.5 H 14.5 L 18 8 V 19 C 18 19.6 17.6 20 17 20 H 6.5 C 5.9 20 5.5 19.6 5.5 19 V 5.5 C 5.5 4.9 5.9 4.5 6.5 4.5 Z" fill="var(--gfill)"/>
+            <path d="M 8.5 15.5 C 10.5 10.5 13.5 10.5 15.5 15.5" fill="none"/>
+            <line x1="9.5" y1="13.5" x2="14.5" y2="13.5"/>
+        """,
+    },
+    "gridcraft": {
+        "hue": "Emerald Jade (153 deg)",
+        "top": "#2db37a",
+        "bot": "#157a4e",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5.5" y="6" width="13" height="12" rx="1.5" fill="var(--gfill)"/>
+            <line x1="5.5" y1="10.5" x2="18.5" y2="10.5"/>
+            <line x1="5.5" y1="14.5" x2="18.5" y2="14.5"/>
+            <line x1="11" y1="6" x2="11" y2="18"/>
+        """,
+    },
+    "deckcraft": {
+        "hue": "Warm Amber-Gold (41 deg)",
+        "top": "#f5b23a",
+        "bot": "#c98410",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5" y="6.5" width="14" height="10" rx="1.5" fill="var(--gfill)"/>
+            <line x1="12" y1="16.5" x2="12" y2="19.5"/>
+            <line x1="8.5" y1="19.5" x2="15.5" y2="19.5"/>
+        """,
+    },
+    "photocraft": {
+        "hue": "Glacial Cyan (190 deg)",
+        "top": "#1fb5c4",
+        "bot": "#0e7f8c",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5" y="6" width="14" height="12" rx="2" fill="var(--gfill)"/>
+            <circle cx="9.5" cy="10" r="1.4" fill="none"/>
+            <polyline points="6 16.5 10.5 12 13.5 14.8 15.5 12.8 18 16.5" fill="none"/>
+        """,
+    },
+    "vectorcraft": {
+        "hue": "Royal Indigo-Violet (250 deg)",
+        "top": "#7a68f0",
+        "bot": "#4c37c0",
+        "scale": 2.55,
+        "glyph": """
+            <path d="M 6 17 C 6 10 18 14 18 7" fill="none"/>
+            <circle cx="6" cy="17" r="1.6" fill="var(--gfill)"/>
+            <circle cx="18" cy="7" r="1.6" fill="var(--gfill)"/>
+            <rect x="10.4" y="10.4" width="3.2" height="3.2" fill="var(--gfill)"/>
+        """,
+    },
+    "designcraft": {
+        "hue": "Rose Magenta (336 deg)",
+        "top": "#d2558c",
+        "bot": "#962a5a",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5.5" y="5.5" width="6" height="13" rx="1" fill="var(--gfill)"/>
+            <rect x="13" y="5.5" width="5.5" height="6" rx="1" fill="var(--gfill)"/>
+            <rect x="13" y="13" width="5.5" height="5.5" rx="1" fill="var(--gfill)"/>
+        """,
+    },
+    "figcraft": {
+        "hue": "Royal Indigo-Violet (250 deg)",
+        "top": "#7a68f0",
+        "bot": "#4c37c0",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="7.5" y="5" width="4.5" height="4.5" rx="2.2" fill="var(--gfill)"/>
+            <rect x="12" y="5" width="4.5" height="4.5" rx="2.2" fill="var(--gfill)"/>
+            <rect x="7.5" y="9.5" width="4.5" height="4.5" rx="2.2" fill="var(--gfill)"/>
+            <circle cx="14.2" cy="11.7" r="2.2" fill="var(--gfill)"/>
+            <path d="M 7.5 14 H 12 V 16.5 C 12 17.8 11 18.8 9.7 18.8 C 8.5 18.8 7.5 17.8 7.5 16.5 Z" fill="var(--gfill)"/>
+        """,
+    },
+    "cadcraft": {
+        "hue": "Graphite-Teal (188 deg)",
+        "top": "#2d6068",
+        "bot": "#183b41",
+        "scale": 2.55,
+        "glyph": """
+            <polygon points="12 5 18.5 8.8 18.5 15.2 12 19 5.5 15.2 5.5 8.8" fill="var(--gfill)"/>
+            <polyline points="5.5 8.8 12 12.2 18.5 8.8" fill="none"/>
+            <line x1="12" y1="12.2" x2="12" y2="19"/>
+        """,
+    },
+    "filmcraft": {
+        "hue": "Terracotta Coral-Red (9 deg)",
+        "top": "#f2694b",
+        "bot": "#c23a22",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5" y="6" width="14" height="12" rx="1.8" fill="var(--gfill)"/>
+            <polygon points="10.2 9.2 15.5 12 10.2 14.8" fill="none"/>
+        """,
+    },
+    "soundcraft": {
+        "hue": "Warm Amber-Gold (41 deg)",
+        "top": "#f5b23a",
+        "bot": "#c98410",
+        "scale": 2.55,
+        "glyph": """
+            <line x1="6" y1="10" x2="6" y2="14"/>
+            <line x1="9" y1="7.5" x2="9" y2="16.5"/>
+            <line x1="12" y1="5.5" x2="12" y2="18.5"/>
+            <line x1="15" y1="8" x2="15" y2="16"/>
+            <line x1="18" y1="10" x2="18" y2="14"/>
+        """,
+    },
+    "loopcraft": {
+        "hue": "Rose Magenta (336 deg)",
+        "top": "#d2558c",
+        "bot": "#962a5a",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5.5" y="5.5" width="5.5" height="5.5" rx="1.2" fill="var(--gfill)"/>
+            <rect x="13" y="5.5" width="5.5" height="5.5" rx="1.2" fill="var(--gfill)"/>
+            <rect x="5.5" y="13" width="5.5" height="5.5" rx="1.2" fill="var(--gfill)"/>
+            <rect x="13" y="13" width="5.5" height="5.5" rx="1.2" fill="var(--gfill)"/>
+        """,
+    },
+    "lightcraft": {
+        "hue": "Glacial Cyan (190 deg)",
+        "top": "#1fb5c4",
+        "bot": "#0e7f8c",
+        "scale": 2.55,
+        "glyph": """
+            <circle cx="12" cy="12" r="4.2" fill="var(--gfill)"/>
+            <line x1="12" y1="4.8" x2="12" y2="6.4"/>
+            <line x1="12" y1="17.6" x2="12" y2="19.2"/>
+            <line x1="4.8" y1="12" x2="6.4" y2="12"/>
+            <line x1="17.6" y1="12" x2="19.2" y2="12"/>
+        """,
+    },
+    "effectcraft": {
+        "hue": "Royal Indigo-Violet (250 deg)",
+        "top": "#7a68f0",
+        "bot": "#4c37c0",
+        "scale": 2.55,
+        "glyph": """
+            <polygon points="12 5 14 10 19 12 14 14 12 19 10 14 5 12 10 10" fill="var(--gfill)"/>
+        """,
+    },
+    "anicraft": {
+        "hue": "Warm Amber-Gold (41 deg)",
+        "top": "#f5b23a",
+        "bot": "#c98410",
+        "scale": 2.55,
+        "glyph": """
+            <circle cx="9" cy="14" r="3.5" fill="var(--gfill)"/>
+            <circle cx="14.5" cy="9.5" r="4" fill="var(--gfill)"/>
+        """,
+    },
+    "texturecraft": {
+        "hue": "Emerald Jade (153 deg)",
+        "top": "#2db37a",
+        "bot": "#157a4e",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="6" y="6" width="12" height="12" rx="1.5" fill="var(--gfill)"/>
+            <line x1="6" y1="12" x2="18" y2="12"/>
+            <line x1="12" y1="6" x2="12" y2="18"/>
+        """,
+    },
+    "materialcraft": {
+        "hue": "Graphite-Teal (188 deg)",
+        "top": "#2d6068",
+        "bot": "#183b41",
+        "scale": 2.55,
+        "glyph": """
+            <circle cx="12" cy="12" r="6" fill="var(--gfill)"/>
+            <path d="M 8 9 C 10 11 14 13 16 15" fill="none"/>
+        """,
+    },
+    "artcraft-launcher": {
+        "hue": "Brushed Slate (Neutral)",
+        "top": "#6b7686",
+        "bot": "#434c5a",
+        "scale": 2.55,
+        "glyph": """
+            <circle cx="12" cy="12" r="6" fill="var(--gfill)"/>
+            <polygon points="10.5 9 15.5 12 10.5 15" fill="none"/>
+        """,
+    },
 }
 
 # Ceramic Folders: unified folder silhouette with subtle embossed glyph per folder

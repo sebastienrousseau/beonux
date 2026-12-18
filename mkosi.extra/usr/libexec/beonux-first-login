@@ -44,12 +44,16 @@ mkdir -p \
 [ -f "${HOME}/.config/gtk-3.0/settings.ini" ] || \
     install -Dm0644 /usr/share/beonux/theme/gtk-4.0/settings.ini "${HOME}/.config/gtk-3.0/settings.ini"
 
-# Hydrate dotfiles & mise tools in background if online and not yet initialized
-if [ ! -d "${HOME}/.local/share/chezmoi" ] && command -v chezmoi >/dev/null 2>&1; then
+# Hydrate dotfiles, mise tools & Google Chrome (Flathub) in background if online
+if curl -sf --max-time 3 https://github.com/sebastienrousseau/dotfiles >/dev/null 2>&1; then
     (
-        if curl -sf --max-time 3 https://github.com/sebastienrousseau/dotfiles >/dev/null 2>&1; then
+        if [ ! -d "${HOME}/.local/share/chezmoi" ] && command -v chezmoi >/dev/null 2>&1; then
             chezmoi init --apply --force https://github.com/sebastienrousseau/dotfiles.git || true
             command -v mise >/dev/null 2>&1 && mise install --yes || true
+        fi
+        if command -v flatpak >/dev/null 2>&1 && ! flatpak info com.google.Chrome >/dev/null 2>&1; then
+            flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+            flatpak install --user -y --noninteractive flathub com.google.Chrome || true
         fi
     ) >/dev/null 2>&1 &
 fi

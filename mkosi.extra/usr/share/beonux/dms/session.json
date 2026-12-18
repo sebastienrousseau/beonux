@@ -8,9 +8,11 @@
   "wallpaperTransition": "fade",
   "wallpaperTransitionDuration": 250,
   "dockPins": [
+    "com.google.Chrome.desktop",
     "kitty.desktop",
     "yazi.desktop",
-    "Helix.desktop",
+    "ai.storyteller.wordcraft.nightly.desktop",
+    "ai.storyteller.pdfcraft.nightly.desktop",
     "beonux-ctl.desktop"
   ]
 }

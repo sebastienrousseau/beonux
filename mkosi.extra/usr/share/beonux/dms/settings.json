@@ -10,6 +10,8 @@
   "monoFontFamily": "JetBrains Mono",
   "radiusMode": "fixed",
   "fixedRadius": 14,
+  "wallpaperFillMode": "Fill",
+  "lockScreenWallpaperFillMode": "Fill",
   "dmsWindowsFloatingSeeded": [
     "niri"
   ],
