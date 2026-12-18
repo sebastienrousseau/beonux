@@ -61,6 +61,30 @@ R_outer = R_inner + padding
 - **Top Bar:** Symbolic icons only (`Wi-Fi`, `Bluetooth`, `Power Mode`, `Volume`) + clock as the sole text. **Quiet when healthy:** security status (`dm-verity` / Secure Boot) stays invisible when verified and surfaces an amber or red shield symbol only on failure.
 - **Control Center:** No redundant title heading. Clear binary tiles: **On** = accent fill + white glyph; **Off** = neutral translucent grey. Secondary lines show real user state (`Studio-5G`, `AirPods Pro`, `Balanced`), never raw daemon/hardware strings. Non-toggles (A/B slot info) live in System Status / About.
 - **Dock:** Exclusive-zone (never overlaps tiled windows or Control Center) with heavy frosting (`blur(40px) saturate(180%)`, 70% surface tint). Where a compositor does not blur behind layer-shell surfaces, DMS/Quickshell renders a pre-blurred copy of the active wallpaper under panels.
-- **Colour Restraint:** Wallpaper-derived theming (`matugen`) is restricted to the **accent colour only**. Neutrals and semantic status colours (green, amber, red) remain fixed and WCAG-AAA validated in both Light and Dark modes.
+- **Colour Restraint:** Wallpaper-derived theming (`matugen`) is restricted to the **accent colour only**. Neutrals and semantic status colours (green, amber, red) remain fixed, with a value per theme: at least 6.0:1 on cards in both (AA; AAA for every status colour in Dusk).
 - **Spring Motion (`niri`):** Critically damped (`damping-ratio=1.0`) workspace and horizontal column switches; brisk under-damped (`damping-ratio=0.85`, `stiffness=700`) window open/close; zero bounce on system UI.
 - **Accessibility (First-Class Settings):** `reduce_transparency`, `increase_contrast`, and `reduce_motion` are exposed as first-class tokens in `/usr/share/beonux/theme/tokens.json` and wired into `dux-shell` and `niri`.
+
+---
+
+## 5. Palette: Dusk and Porcelain
+
+The palette comes from layered sheets lit along their edges, at two times of day. The full token set, contrast figures and component previews live in the beonux Design System artifact; `mkosi.extra/usr/share/beonux/theme/tokens.json` ships the values the desktop reads.
+
+| Role | Dusk (dark, primary) | Porcelain (light) |
+| :--- | :--- | :--- |
+| Page / card | `#0D0D18` / `#16172A` | `#F2ECE3` / `#FBF8F3` |
+| Glass panel | `rgba(22, 21, 35, 0.70)` | `rgba(250, 246, 240, 0.72)` |
+| Rim (outline) | `rgba(168, 172, 230, 0.16)` | `rgba(74, 58, 46, 0.12)` |
+| Rim light (top edge) | `rgba(169, 174, 234, 0.45)` | `rgba(255, 251, 244, 0.95)` |
+| Text primary / secondary | `#F1F0F8` / `#A6A6C2` | `#2A2320` / `#695C53` |
+| Accent / accent fill | `#9CA2FF` / `#5357C6` | `#4A4EB0` / `#4A4EB0` |
+| Success / warning / danger | `#5AD08F` / `#F2B451` / `#FF7A6B` | `#1E7442` / `#935600` / `#B8261C` |
+
+- **Light along the edge:** every raised surface (glass panels, tiles, headerbars) carries a 1px lit top edge (`rim_light`, CSS `inset 0 1px 0`) over its rim outline. Shadows are tinted: indigo-black in Dusk, warm umber in Porcelain.
+- **Contrast on cards:** text primary 15.6:1 / 14.6:1, text secondary 7.4:1 / 6.1:1, accent 7.6:1 / 6.6:1, white on accent fill 5.9:1 / 7.0:1, status colours 6.0:1 or more.
+- **Our own values:** the first palette used another platform's system colours (`#0a84ff`, `#30d158`, `#ff9f0a`, `#ff453a`) and GitHub's Primer terminal and prompt colours. All are replaced.
+
+## 6. Wallpaper contrast
+
+`scripts/generate-wallpapers.py` renders the Dusk and Porcelain wallpapers. The design system's rule for every wallpaper: blurred at 64px (at 3840 wide) and covered by the glass panel, the worst pixel must still give text primary 7:1. The shipped 4K renders measure 13.2:1 (Dusk) and 11.7:1 (Porcelain) at the worst pixel.
