@@ -68,6 +68,10 @@ animations {
 
 prefer-no-csd
 
+hotkey-overlay {
+    skip-at-startup
+}
+
 environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto"
     MOZ_ENABLE_WAYLAND "1"
