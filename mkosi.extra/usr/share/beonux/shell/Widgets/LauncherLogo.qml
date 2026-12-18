@@ -91,7 +91,7 @@ Item {
     }
 
     SystemLogo {
-        visible: root.resolvedMode === "os"
+        visible: root.resolvedMode === "os" && root.colorize
         anchors.centerIn: parent
         width: root.size
         height: root.size
@@ -99,6 +99,21 @@ Item {
         brightnessOverride: root.brightness
         contrastOverride: root.contrast
         loadScale: root.loadScale
+    }
+
+    IconImage {
+        id: beonuxOsLogo
+        visible: root.resolvedMode === "os" && !root.colorize
+        anchors.centerIn: parent
+        width: root.size
+        height: root.size
+        smooth: true
+        mipmap: true
+        asynchronous: true
+        source: (root.resolvedMode === "os" && !root.colorize)
+            ? ("file://" + Theme.shellDir + "/assets/" + (Theme.isLightMode ? "beonux-symbol-black.svg" : "beonux-symbol-white.svg"))
+            : ""
+        backer.sourceSize: root.logoSourceSize(beonuxOsLogo.source)
     }
 
     IconImage {

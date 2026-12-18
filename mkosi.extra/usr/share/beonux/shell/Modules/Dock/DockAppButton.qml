@@ -106,7 +106,7 @@ Item {
 
         let appName;
         if (appData.isCoreApp && appData.coreAppData) {
-            appName = appData.coreAppData.name || appData.appId;
+            appName = appData.coreAppData.name || Paths.formatAppTitle(appData.appId);
         } else {
             appName = Paths.getAppName(appData.appId, cachedDesktopEntry);
         }

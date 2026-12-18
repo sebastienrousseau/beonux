@@ -200,12 +200,39 @@ Singleton {
         return dmsAppIds.includes(appId);
     }
 
+    function formatAppTitle(appId: string): string {
+        if (!appId)
+            return "";
+        const raw = String(appId).trim().replace(/\.desktop$/i, "");
+        const known = {
+            "com.google.chrome": "Google Chrome",
+            "google-chrome": "Google Chrome",
+            "beonux-ctl": "Beonux Settings",
+            "yazi": "Files",
+            "kitty": "Kitty"
+        };
+        const lower = raw.toLowerCase();
+        if (known[lower])
+            return known[lower];
+        const parts = raw.split(".");
+        const cleaned = (parts.length > 1 && /^(com|org|net|io|dev|app|ai|org\.freedesktop)$/i.test(parts[0]))
+            ? parts.slice(1).join(" ")
+            : raw;
+        return cleaned
+            .replace(/([a-z])([A-Z])/g, "$1 $2")
+            .replace(/[-_.]+/g, " ")
+            .trim()
+            .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
     function getAppName(appId: string, desktopEntry: var): string {
         if (isDmsAppId(appId)) {
-            return "dms";
+            return "Beonux Settings";
         }
 
-        return desktopEntry && desktopEntry.name ? desktopEntry.name : appId;
+        if (desktopEntry && desktopEntry.name)
+            return desktopEntry.name;
+        return formatAppTitle(appId);
     }
 
     function normalizeAppId(id: string): string {

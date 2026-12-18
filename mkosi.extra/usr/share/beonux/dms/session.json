@@ -9,10 +9,10 @@
   "wallpaperTransitionDuration": 250,
   "dockPins": {
     "dock": [
-      "com.google.Chrome",
-      "kitty",
+      "beonux-ctl",
       "yazi",
-      "beonux-ctl"
+      "com.google.Chrome",
+      "kitty"
     ]
   }
 }
