@@ -1,8 +1,21 @@
 #!/usr/bin/env bash
-# Asynchronous first-login hydration for sebastienrousseau/dotfiles (chezmoi),
+# First-login hydration for sebastienrousseau/dotfiles (chezmoi),
 # mise toolchains (from sebastienrousseau/dotfiles), and Google Chrome (Flathub).
 set -euo pipefail
 
+CHEZMOI_DIR="${HOME}/.local/share/chezmoi"
+SEED_DIR="/usr/share/beonux/dotfiles"
+
+# 1. Immediately seed and apply baked-in dotfiles (works 100% offline).
+if [ ! -d "$CHEZMOI_DIR" ] && [ -d "$SEED_DIR" ]; then
+    mkdir -p "${HOME}/.local/share"
+    cp -a "$SEED_DIR" "$CHEZMOI_DIR"
+    if command -v chezmoi >/dev/null 2>&1; then
+        chezmoi apply --force || true
+    fi
+fi
+
+# 2. Check network for live updates, mise runtimes, and Flatpak apps.
 online=0
 for _ in $(seq 1 15); do
     if curl -sf --max-time 2 https://github.com/sebastienrousseau/dotfiles >/dev/null 2>&1; then
@@ -16,14 +29,18 @@ if [ "$online" -ne 1 ]; then
     exit 0
 fi
 
-if [ ! -d "${HOME}/.local/share/chezmoi" ] && command -v chezmoi >/dev/null 2>&1; then
-    chezmoi init --apply --force https://github.com/sebastienrousseau/dotfiles.git || true
+if command -v chezmoi >/dev/null 2>&1; then
+    if [ -d "$CHEZMOI_DIR" ]; then
+        chezmoi update --apply --force || true
+    else
+        chezmoi init --apply --force https://github.com/sebastienrousseau/dotfiles.git || true
+    fi
 fi
 
 if command -v mise >/dev/null 2>&1; then
     mise trust --all >/dev/null 2>&1 || true
-    if [ -f "${HOME}/.local/share/chezmoi/mise.toml" ]; then
-        (cd "${HOME}/.local/share/chezmoi" && mise trust && mise install --yes) || true
+    if [ -f "${CHEZMOI_DIR}/mise.toml" ]; then
+        (cd "$CHEZMOI_DIR" && mise trust && mise install --yes) || true
     fi
     mise install --yes || true
 fi

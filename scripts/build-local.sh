@@ -22,6 +22,18 @@ fi
 cd "$ROOT_DIR"
 mkdir -p mkosi.localrepo mkosi.extra/usr/local/bin
 
+if command -v git >/dev/null 2>&1; then
+    DOTFILES_DIR="mkosi.extra/usr/share/beonux/dotfiles"
+    if [ -d "${DOTFILES_DIR}/.git" ]; then
+        echo "[beonux] Updating cached sebastienrousseau/dotfiles..."
+        git -C "$DOTFILES_DIR" pull --ff-only >/dev/null 2>&1 || true
+    else
+        echo "[beonux] Pre-seeding sebastienrousseau/dotfiles into image..."
+        rm -rf "$DOTFILES_DIR"
+        git clone --depth 1 https://github.com/sebastienrousseau/dotfiles.git "$DOTFILES_DIR" || true
+    fi
+fi
+
 if command -v cargo >/dev/null 2>&1; then
     echo "[beonux] Building native Rust beonux-ctl..."
     cargo build --release --manifest-path cli/beonux-ctl/Cargo.toml
