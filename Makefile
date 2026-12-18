@@ -1,5 +1,5 @@
 PROFILE ?= znver4
-VERSION ?= 0.1.0
+VERSION ?= 0.0.1
 
 .PHONY: help check test bench build build-dux-greeter test-vm test-container clean
 

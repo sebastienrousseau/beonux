@@ -2,7 +2,7 @@
 set -euo pipefail
 
 PROFILE="${1:-znver4}"
-VERSION="${2:-0.1.0}"
+VERSION="${2:-0.0.1}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 if [ "$(uname -s)" = "Darwin" ]; then

@@ -1,7 +1,7 @@
 # Maintainer: Sebastien Rousseau <sebastien@beonux.org>
 # Pinned-source reproducible PKGBUILD for dux-greeter (never pulls unverified AUR -bin)
 pkgname=dux-greeter
-pkgver=0.1.0
+pkgver=0.0.1
 pkgrel=1
 pkgdesc="Material 3 greetd login greeter from Dux Labs for Wayland compositors"
 arch=('x86_64')

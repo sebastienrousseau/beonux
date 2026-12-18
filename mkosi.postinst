@@ -78,5 +78,5 @@ DOCUMENTATION_URL="https://github.com/sebastienrousseau/beonux"
 SUPPORT_URL="https://github.com/sebastienrousseau/beonux/issues"
 BUG_REPORT_URL="https://github.com/sebastienrousseau/beonux/issues"
 IMAGE_ID="${IMAGE_ID:-beonux}"
-IMAGE_VERSION="${IMAGE_VERSION:-0.1.0}"
+IMAGE_VERSION="${IMAGE_VERSION:-0.0.1}"
 EOF
