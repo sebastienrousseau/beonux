@@ -13,6 +13,8 @@ mkosi.passphrase
 *.iso
 *.sig
 *.gpg
+# Public CachyOS signing key the image build installs; not a secret.
+!mkosi.sandbox/usr/share/pacman/keyrings/cachyos.gpg
 
 # Local PKGBUILD / repo build output
 packages/**/pkg/
