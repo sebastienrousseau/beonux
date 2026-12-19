@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 #![deny(clippy::all)]
 
+use std::cmp::Ordering;
 use std::collections::BTreeMap;
 
 /// Supported AMD P-State EPP / system power profiles.
@@ -172,6 +173,37 @@ impl Command {
     }
 }
 
+/// Compares two dotted numeric version strings (e.g. `0.0.999` vs `0.1.0`)
+/// using numeric segment ordering matching `systemd-sysupdate` / `strverscmp`.
+pub fn compare_versions(a: &str, b: &str) -> Result<Ordering, String> {
+    let parse = |s: &str| -> Result<Vec<u64>, String> {
+        let trimmed = s.strip_prefix('v').unwrap_or(s);
+        if trimmed.is_empty() {
+            return Err("empty version string".to_string());
+        }
+        trimmed
+            .split('.')
+            .map(|part| {
+                part.parse::<u64>()
+                    .map_err(|_| format!("invalid numeric version segment: {part}"))
+            })
+            .collect()
+    };
+
+    let va = parse(a)?;
+    let vb = parse(b)?;
+    let max_len = va.len().max(vb.len());
+    for i in 0..max_len {
+        let pa = va.get(i).copied().unwrap_or(0);
+        let pb = vb.get(i).copied().unwrap_or(0);
+        match pa.cmp(&pb) {
+            Ordering::Equal => continue,
+            non_eq => return Ok(non_eq),
+        }
+    }
+    Ok(Ordering::Equal)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -209,8 +241,14 @@ MALFORMED_LINE
 "#;
         let parsed = parse_os_release(sample);
         assert_eq!(parsed.get("NAME").map(String::as_str), Some("Beonux"));
-        assert_eq!(parsed.get("PRETTY_NAME").map(String::as_str), Some("Beonux Linux"));
-        assert_eq!(parsed.get("IMAGE_ID").map(String::as_str), Some("beonux-znver4"));
+        assert_eq!(
+            parsed.get("PRETTY_NAME").map(String::as_str),
+            Some("Beonux Linux")
+        );
+        assert_eq!(
+            parsed.get("IMAGE_ID").map(String::as_str),
+            Some("beonux-znver4")
+        );
         assert!(!parsed.contains_key("INVALID-KEY"));
         assert_eq!(parsed.len(), 3);
     }
@@ -234,18 +272,61 @@ MALFORMED_LINE
     #[test]
     fn cli_command_parsing() {
         assert_eq!(Command::parse(["beonux-ctl"]).unwrap(), Command::Help);
-        assert_eq!(Command::parse(["beonux-ctl", "status"]).unwrap(), Command::Status);
-        assert_eq!(Command::parse(["beonux-ctl", "doctor"]).unwrap(), Command::Doctor);
-        assert_eq!(Command::parse(["beonux-ctl", "check-update"]).unwrap(), Command::CheckUpdate);
-        assert_eq!(Command::parse(["beonux-ctl", "update"]).unwrap(), Command::Update);
-        assert_eq!(Command::parse(["beonux-ctl", "dotfiles"]).unwrap(), Command::Dotfiles);
-        assert_eq!(Command::parse(["beonux-ctl", "--version"]).unwrap(), Command::Version);
-        assert_eq!(Command::parse(["beonux-ctl", "power-mode"]).unwrap(), Command::PowerMode(None));
+        assert_eq!(
+            Command::parse(["beonux-ctl", "status"]).unwrap(),
+            Command::Status
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "doctor"]).unwrap(),
+            Command::Doctor
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "check-update"]).unwrap(),
+            Command::CheckUpdate
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "update"]).unwrap(),
+            Command::Update
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "dotfiles"]).unwrap(),
+            Command::Dotfiles
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "--version"]).unwrap(),
+            Command::Version
+        );
+        assert_eq!(
+            Command::parse(["beonux-ctl", "power-mode"]).unwrap(),
+            Command::PowerMode(None)
+        );
         assert_eq!(
             Command::parse(["beonux-ctl", "power-mode", "performance"]).unwrap(),
             Command::PowerMode(Some(PowerMode::Performance))
         );
         assert!(Command::parse(["beonux-ctl", "power-mode", "turbo"]).is_err());
         assert!(Command::parse(["beonux-ctl", "bogus"]).is_err());
+    }
+
+    #[test]
+    fn version_rollover_ordering() {
+        assert_eq!(compare_versions("0.0.1", "0.0.2").unwrap(), Ordering::Less);
+        assert_eq!(
+            compare_versions("0.0.999", "0.1.0").unwrap(),
+            Ordering::Less
+        );
+        assert_eq!(
+            compare_versions("0.1.0", "0.0.999").unwrap(),
+            Ordering::Greater
+        );
+        assert_eq!(
+            compare_versions("0.999.999", "1.0.0").unwrap(),
+            Ordering::Less
+        );
+        assert_eq!(
+            compare_versions("v0.0.1", "0.0.1").unwrap(),
+            Ordering::Equal
+        );
+        assert!(compare_versions("invalid", "0.0.1").is_err());
     }
 }

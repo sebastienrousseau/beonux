@@ -1,0 +1,26 @@
+// Beonux Dusk BGRT boot theme: #0D0D18 background + 160x2px #9CA2FF progress line
+Window.SetBackgroundTopColor(0.051, 0.051, 0.094);
+Window.SetBackgroundBottomColor(0.051, 0.051, 0.094);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+
+bar_w = 160;
+bar_h = 2;
+bar_x = (screen_w - bar_w) / 2;
+bar_y = (screen_h / 2) + 96;
+
+track_img = Image.Text("_", 0.25, 0.26, 0.42);
+fill_img = Image.Text("_", 0.612, 0.635, 1.0);
+
+track_sprite = Sprite(track_img);
+track_sprite.SetPosition(bar_x, bar_y, 1);
+
+fill_sprite = Sprite(fill_img);
+fill_sprite.SetPosition(bar_x, bar_y, 2);
+
+fun boot_progress_cb(duration, progress) {
+    if (progress < 0.05) progress = 0.05;
+    if (progress > 1.0) progress = 1.0;
+}
+Plymouth.SetBootProgressFunction(boot_progress_cb);

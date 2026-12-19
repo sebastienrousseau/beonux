@@ -18,8 +18,8 @@ input {
 }
 
 layout {
-    gaps 10
-    center-focused-column "never"
+    gaps 12
+    center-focused-column "on-overflow"
     preset-column-widths {
         proportion 0.33333
         proportion 0.5
@@ -28,15 +28,15 @@ layout {
     default-column-width { proportion 0.5; }
     focus-ring {
         width 1.5
-        active-color "#58a6ff99"
-        inactive-color "#ffffff1a"
+        active-color "#9CA2FF99"
+        inactive-color "#00000000"
     }
     shadow {
         on
-        softness 32
-        spread 4
-        offset x=0 y=10
-        color "#00000055"
+        softness 40
+        spread 0
+        offset x=0 y=14
+        color "#04040C73"
     }
 }
 
@@ -45,28 +45,39 @@ window-rule {
     clip-to-geometry true
 }
 
+layer-rule {
+    match namespace="^dms:(bar|dock|control-center|launcher|notifications)$"
+    background-effect {
+        blur true
+    }
+}
+
 animations {
     window-open {
-        spring damping-ratio=0.85 stiffness=700 epsilon=0.0001
+        spring damping-ratio=0.86 stiffness=720 epsilon=0.0001
     }
     window-close {
-        spring damping-ratio=0.90 stiffness=800 epsilon=0.0001
+        spring damping-ratio=1.0 stiffness=900 epsilon=0.0001
     }
     workspace-switch {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
     }
     horizontal-view-movement {
-        spring damping-ratio=1.0 stiffness=750 epsilon=0.0001
+        spring damping-ratio=1.0 stiffness=850 epsilon=0.0001
     }
     window-movement {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+        spring damping-ratio=0.9 stiffness=800 epsilon=0.0001
     }
     window-resize {
-        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+        spring damping-ratio=0.9 stiffness=800 epsilon=0.0001
     }
 }
 
 prefer-no-csd
+
+hotkey-overlay {
+    skip-at-startup
+}
 
 environment {
     ELECTRON_OZONE_PLATFORM_HINT "auto"
@@ -74,13 +85,12 @@ environment {
     QT_QPA_PLATFORM "wayland"
     SDL_VIDEODRIVER "wayland"
     TERMINAL "kitty"
-    EDITOR "hx"
-    VISUAL "hx"
+    EDITOR "nvim"
+    VISUAL "nvim"
 }
 
-// Launch Golden Ratio Beonux wallpaper, dux-shell, and rootless XWayland on startup
+// Launch Golden Ratio Beonux wallpaper and rootless XWayland on startup (dms.service starts via graphical-session.target)
 spawn-at-startup "swaybg" "-m" "fill" "-i" "/usr/share/beonux/wallpapers/beonux-dark.png"
-spawn-at-startup "dms" "run"
 spawn-at-startup "xwayland-satellite"
 
 binds {

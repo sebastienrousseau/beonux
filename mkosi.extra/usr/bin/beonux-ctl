@@ -12,8 +12,8 @@ case "$cmd" in
         echo "Kernel:    $(uname -r)"
         echo "dm-verity: $( [ -b /dev/mapper/usr ] || lsblk -o NAME,TYPE | grep -q verity && echo active || echo inactive )"
         echo "AppArmor:  $(aa-enabled 2>/dev/null || echo unavailable)"
-        echo "Firewall:  $(systemctl is-active nftables 2>/dev/null || echo inactive)"
-        echo "NTS Time:  $(systemctl is-active ntpd-rs 2>/dev/null || echo inactive)"
+        echo "Firewall:  $(systemctl is-active --quiet nftables 2>/dev/null && echo active || echo inactive)"
+        echo "NTS Time:  $(systemctl is-active --quiet ntpd-rs 2>/dev/null && echo active || echo inactive)"
         echo "AMD EPP:   $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_driver 2>/dev/null || echo n/a)"
         ;;
     doctor)

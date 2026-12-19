@@ -153,30 +153,310 @@ APPS = {
             <line x1="12" y1="6.5" x2="12" y2="17.5"/>
         """,
     },
+    "google-chrome": {
+        "hue": "Glacial Cyan-Blue (205 deg)",
+        "top": "#3a8df5",
+        "bot": "#1a5cc2",
+        "scale": 2.60,
+        "glyph": """
+            <circle cx="12" cy="12" r="6.5" fill="var(--gfill)"/>
+            <circle cx="12" cy="12" r="2.6" fill="none"/>
+            <line x1="12" y1="5.5" x2="18.2" y2="9.2"/>
+            <line x1="7.2" y1="7.8" x2="10.2" y2="13.8"/>
+            <line x1="14.2" y1="13.2" x2="11.4" y2="18.4"/>
+        """,
+    },
+    "com.google.Chrome": {
+        "hue": "Glacial Cyan-Blue (205 deg)",
+        "top": "#3a8df5",
+        "bot": "#1a5cc2",
+        "scale": 2.60,
+        "glyph": """
+            <circle cx="12" cy="12" r="6.5" fill="var(--gfill)"/>
+            <circle cx="12" cy="12" r="2.6" fill="none"/>
+            <line x1="12" y1="5.5" x2="18.2" y2="9.2"/>
+            <line x1="7.2" y1="7.8" x2="10.2" y2="13.8"/>
+            <line x1="14.2" y1="13.2" x2="11.4" y2="18.4"/>
+        """,
+    },
+    "wordcraft": {
+        "hue": "Cobalt Blue (216 deg)",
+        "top": "#3a8df5",
+        "bot": "#1a5cc2",
+        "scale": 2.55,
+        "glyph": """
+            <path d="M 6.5 4.5 H 14.5 L 18 8 V 19 C 18 19.6 17.6 20 17 20 H 6.5 C 5.9 20 5.5 19.6 5.5 19 V 5.5 C 5.5 4.9 5.9 4.5 6.5 4.5 Z" fill="var(--gfill)"/>
+            <line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/>
+            <line x1="8.5" y1="13.5" x2="15.5" y2="13.5"/>
+            <line x1="8.5" y1="16.5" x2="13" y2="16.5"/>
+        """,
+    },
+    "pdfcraft": {
+        "hue": "Terracotta Coral-Red (9 deg)",
+        "top": "#f2694b",
+        "bot": "#c23a22",
+        "scale": 2.55,
+        "glyph": """
+            <path d="M 6.5 4.5 H 14.5 L 18 8 V 19 C 18 19.6 17.6 20 17 20 H 6.5 C 5.9 20 5.5 19.6 5.5 19 V 5.5 C 5.5 4.9 5.9 4.5 6.5 4.5 Z" fill="var(--gfill)"/>
+            <path d="M 8.5 15.5 C 10.5 10.5 13.5 10.5 15.5 15.5" fill="none"/>
+            <line x1="9.5" y1="13.5" x2="14.5" y2="13.5"/>
+        """,
+    },
+    "gridcraft": {
+        "hue": "Emerald Jade (153 deg)",
+        "top": "#2db37a",
+        "bot": "#157a4e",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5.5" y="6" width="13" height="12" rx="1.5" fill="var(--gfill)"/>
+            <line x1="5.5" y1="10.5" x2="18.5" y2="10.5"/>
+            <line x1="5.5" y1="14.5" x2="18.5" y2="14.5"/>
+            <line x1="11" y1="6" x2="11" y2="18"/>
+        """,
+    },
+    "deckcraft": {
+        "hue": "Warm Amber-Gold (41 deg)",
+        "top": "#f5b23a",
+        "bot": "#c98410",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5" y="6.5" width="14" height="10" rx="1.5" fill="var(--gfill)"/>
+            <line x1="12" y1="16.5" x2="12" y2="19.5"/>
+            <line x1="8.5" y1="19.5" x2="15.5" y2="19.5"/>
+        """,
+    },
+    "photocraft": {
+        "hue": "Glacial Cyan (190 deg)",
+        "top": "#1fb5c4",
+        "bot": "#0e7f8c",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5" y="6" width="14" height="12" rx="2" fill="var(--gfill)"/>
+            <circle cx="9.5" cy="10" r="1.4" fill="none"/>
+            <polyline points="6 16.5 10.5 12 13.5 14.8 15.5 12.8 18 16.5" fill="none"/>
+        """,
+    },
+    "vectorcraft": {
+        "hue": "Royal Indigo-Violet (250 deg)",
+        "top": "#7a68f0",
+        "bot": "#4c37c0",
+        "scale": 2.55,
+        "glyph": """
+            <path d="M 6 17 C 6 10 18 14 18 7" fill="none"/>
+            <circle cx="6" cy="17" r="1.6" fill="var(--gfill)"/>
+            <circle cx="18" cy="7" r="1.6" fill="var(--gfill)"/>
+            <rect x="10.4" y="10.4" width="3.2" height="3.2" fill="var(--gfill)"/>
+        """,
+    },
+    "designcraft": {
+        "hue": "Rose Magenta (336 deg)",
+        "top": "#d2558c",
+        "bot": "#962a5a",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5.5" y="5.5" width="6" height="13" rx="1" fill="var(--gfill)"/>
+            <rect x="13" y="5.5" width="5.5" height="6" rx="1" fill="var(--gfill)"/>
+            <rect x="13" y="13" width="5.5" height="5.5" rx="1" fill="var(--gfill)"/>
+        """,
+    },
+    "figcraft": {
+        "hue": "Royal Indigo-Violet (250 deg)",
+        "top": "#7a68f0",
+        "bot": "#4c37c0",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="7.5" y="5" width="4.5" height="4.5" rx="2.2" fill="var(--gfill)"/>
+            <rect x="12" y="5" width="4.5" height="4.5" rx="2.2" fill="var(--gfill)"/>
+            <rect x="7.5" y="9.5" width="4.5" height="4.5" rx="2.2" fill="var(--gfill)"/>
+            <circle cx="14.2" cy="11.7" r="2.2" fill="var(--gfill)"/>
+            <path d="M 7.5 14 H 12 V 16.5 C 12 17.8 11 18.8 9.7 18.8 C 8.5 18.8 7.5 17.8 7.5 16.5 Z" fill="var(--gfill)"/>
+        """,
+    },
+    "cadcraft": {
+        "hue": "Graphite-Teal (188 deg)",
+        "top": "#2d6068",
+        "bot": "#183b41",
+        "scale": 2.55,
+        "glyph": """
+            <polygon points="12 5 18.5 8.8 18.5 15.2 12 19 5.5 15.2 5.5 8.8" fill="var(--gfill)"/>
+            <polyline points="5.5 8.8 12 12.2 18.5 8.8" fill="none"/>
+            <line x1="12" y1="12.2" x2="12" y2="19"/>
+        """,
+    },
+    "filmcraft": {
+        "hue": "Terracotta Coral-Red (9 deg)",
+        "top": "#f2694b",
+        "bot": "#c23a22",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5" y="6" width="14" height="12" rx="1.8" fill="var(--gfill)"/>
+            <polygon points="10.2 9.2 15.5 12 10.2 14.8" fill="none"/>
+        """,
+    },
+    "soundcraft": {
+        "hue": "Warm Amber-Gold (41 deg)",
+        "top": "#f5b23a",
+        "bot": "#c98410",
+        "scale": 2.55,
+        "glyph": """
+            <line x1="6" y1="10" x2="6" y2="14"/>
+            <line x1="9" y1="7.5" x2="9" y2="16.5"/>
+            <line x1="12" y1="5.5" x2="12" y2="18.5"/>
+            <line x1="15" y1="8" x2="15" y2="16"/>
+            <line x1="18" y1="10" x2="18" y2="14"/>
+        """,
+    },
+    "loopcraft": {
+        "hue": "Rose Magenta (336 deg)",
+        "top": "#d2558c",
+        "bot": "#962a5a",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="5.5" y="5.5" width="5.5" height="5.5" rx="1.2" fill="var(--gfill)"/>
+            <rect x="13" y="5.5" width="5.5" height="5.5" rx="1.2" fill="var(--gfill)"/>
+            <rect x="5.5" y="13" width="5.5" height="5.5" rx="1.2" fill="var(--gfill)"/>
+            <rect x="13" y="13" width="5.5" height="5.5" rx="1.2" fill="var(--gfill)"/>
+        """,
+    },
+    "lightcraft": {
+        "hue": "Glacial Cyan (190 deg)",
+        "top": "#1fb5c4",
+        "bot": "#0e7f8c",
+        "scale": 2.55,
+        "glyph": """
+            <circle cx="12" cy="12" r="4.2" fill="var(--gfill)"/>
+            <line x1="12" y1="4.8" x2="12" y2="6.4"/>
+            <line x1="12" y1="17.6" x2="12" y2="19.2"/>
+            <line x1="4.8" y1="12" x2="6.4" y2="12"/>
+            <line x1="17.6" y1="12" x2="19.2" y2="12"/>
+        """,
+    },
+    "effectcraft": {
+        "hue": "Royal Indigo-Violet (250 deg)",
+        "top": "#7a68f0",
+        "bot": "#4c37c0",
+        "scale": 2.55,
+        "glyph": """
+            <polygon points="12 5 14 10 19 12 14 14 12 19 10 14 5 12 10 10" fill="var(--gfill)"/>
+        """,
+    },
+    "anicraft": {
+        "hue": "Warm Amber-Gold (41 deg)",
+        "top": "#f5b23a",
+        "bot": "#c98410",
+        "scale": 2.55,
+        "glyph": """
+            <circle cx="9" cy="14" r="3.5" fill="var(--gfill)"/>
+            <circle cx="14.5" cy="9.5" r="4" fill="var(--gfill)"/>
+        """,
+    },
+    "texturecraft": {
+        "hue": "Emerald Jade (153 deg)",
+        "top": "#2db37a",
+        "bot": "#157a4e",
+        "scale": 2.55,
+        "glyph": """
+            <rect x="6" y="6" width="12" height="12" rx="1.5" fill="var(--gfill)"/>
+            <line x1="6" y1="12" x2="18" y2="12"/>
+            <line x1="12" y1="6" x2="12" y2="18"/>
+        """,
+    },
+    "materialcraft": {
+        "hue": "Graphite-Teal (188 deg)",
+        "top": "#2d6068",
+        "bot": "#183b41",
+        "scale": 2.55,
+        "glyph": """
+            <circle cx="12" cy="12" r="6" fill="var(--gfill)"/>
+            <path d="M 8 9 C 10 11 14 13 16 15" fill="none"/>
+        """,
+    },
+    "artcraft-launcher": {
+        "hue": "Brushed Slate (Neutral)",
+        "top": "#6b7686",
+        "bot": "#434c5a",
+        "scale": 2.55,
+        "glyph": """
+            <circle cx="12" cy="12" r="6" fill="var(--gfill)"/>
+            <polygon points="10.5 9 15.5 12 10.5 15" fill="none"/>
+        """,
+    },
 }
 
 # Ceramic Folders: unified folder silhouette with subtle embossed glyph per folder
 PLACES = {
-    "folder": ("#3b84e6", "#1e5bb3", ""),
+    "folder": ("#5ba4ff", "#2e78e6", ""),
+    "folder-open": ("#5ba4ff", "#2e78e6", ""),
+    "inode-directory": ("#5ba4ff", "#2e78e6", ""),
     "folder-home": (
-        "#3b84e6",
-        "#1e5bb3",
+        "#5ba4ff",
+        "#2e78e6",
+        '<path d="M 6 12 L 12 6.8 L 18 12"/><path d="M 8 10.6 V 17.2 H 16 V 10.6"/>',
+    ),
+    "user-home": (
+        "#5ba4ff",
+        "#2e78e6",
         '<path d="M 6 12 L 12 6.8 L 18 12"/><path d="M 8 10.6 V 17.2 H 16 V 10.6"/>',
     ),
     "folder-code": (
-        "#6d56e8",
-        "#4732b5",
+        "#7a68f0",
+        "#4c37c0",
         '<polyline points="8.8 9 5.5 12 8.8 15"/><polyline points="15.2 9 18.5 12 15.2 15"/><line x1="13" y1="8" x2="11" y2="16"/>',
     ),
     "folder-documents": (
-        "#3b84e6",
-        "#1e5bb3",
+        "#5ba4ff",
+        "#2e78e6",
         '<line x1="7.5" y1="9.5" x2="16.5" y2="9.5"/><line x1="7.5" y1="12.5" x2="16.5" y2="12.5"/><line x1="7.5" y1="15.5" x2="13.5" y2="15.5"/>',
     ),
     "folder-downloads": (
-        "#209c64",
-        "#126b42",
+        "#2db37a",
+        "#157a4e",
         '<line x1="12" y1="7" x2="12" y2="15"/><polyline points="8.5 11.8 12 15.3 15.5 11.8"/><line x1="7" y1="17.5" x2="17" y2="17.5"/>',
+    ),
+    "folder-desktop": (
+        "#5ba4ff",
+        "#2e78e6",
+        '<rect x="6.5" y="7.5" width="11" height="8" rx="1.2"/><line x1="9" y1="17.5" x2="15" y2="17.5"/>',
+    ),
+    "user-desktop": (
+        "#5ba4ff",
+        "#2e78e6",
+        '<rect x="6.5" y="7.5" width="11" height="8" rx="1.2"/><line x1="9" y1="17.5" x2="15" y2="17.5"/>',
+    ),
+    "folder-music": (
+        "#7a68f0",
+        "#4c37c0",
+        '<path d="M 10 15.5 V 8.5 L 16 7.5 V 14.5"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="14.5" cy="14.5" r="1.5"/>',
+    ),
+    "folder-pictures": (
+        "#1fb5c4",
+        "#0e7f8c",
+        '<rect x="6.5" y="7.5" width="11" height="9" rx="1.2"/><polyline points="7.5 15 10.5 11.8 13 14.2 14.8 12.6 16.5 15"/>',
+    ),
+    "folder-videos": (
+        "#d2558c",
+        "#962a5a",
+        '<polygon points="9.5 8.5 16.5 12 9.5 15.5"/>',
+    ),
+    "folder-publicshare": (
+        "#5ba4ff",
+        "#2e78e6",
+        '<circle cx="12" cy="10" r="2"/><path d="M 8 16.5 C 8 14.3 9.8 13 12 13 C 14.2 13 16 14.3 16 16.5"/>',
+    ),
+    "folder-templates": (
+        "#6b7686",
+        "#434c5a",
+        '<rect x="7.5" y="7.5" width="9" height="9" rx="1" stroke-dasharray="2 1.5"/>',
+    ),
+    "user-trash": (
+        "#6b7686",
+        "#434c5a",
+        '<line x1="7.5" y1="8.5" x2="16.5" y2="8.5"/><path d="M 9 8.5 V 16.5 H 15 V 8.5"/>',
+    ),
+    "user-trash-full": (
+        "#f2694b",
+        "#c23a22",
+        '<line x1="7.5" y1="8.5" x2="16.5" y2="8.5"/><path d="M 9 8.5 V 16.5 H 15 V 8.5"/><line x1="11" y1="11" x2="11" y2="14.5"/><line x1="13" y1="11" x2="13" y2="14.5"/>',
     ),
 }
 
@@ -232,6 +512,177 @@ SYMBOLICS = {
         <line x1="12" y1="4.5" x2="12" y2="15.5"/>
         <polyline points="7.8 11.5 12 15.7 16.2 11.5"/>
         <path d="M 5 17.5 V 18.5 C 5 19.1 5.4 19.5 6 19.5 H 18 C 18.6 19.5 19 19.1 19 18.5 V 17.5"/>
+    """,
+    "folder-desktop-symbolic": """
+        <rect x="3.5" y="5" width="17" height="11" rx="1.5"/>
+        <line x1="8" y1="19" x2="16" y2="19"/>
+    """,
+    "folder-music-symbolic": """
+        <path d="M 9 16.5 V 7.5 L 18 6 V 15"/>
+        <circle cx="7" cy="16.5" r="2"/>
+        <circle cx="16" cy="15" r="2"/>
+    """,
+    "folder-pictures-symbolic": """
+        <rect x="3.5" y="5" width="17" height="14" rx="2"/>
+        <circle cx="8.5" cy="9.5" r="1.4"/>
+        <polyline points="4.5 17 9.5 12 13 15 15.5 13 19.5 17"/>
+    """,
+    "folder-videos-symbolic": """
+        <rect x="3.5" y="5.5" width="17" height="13" rx="2"/>
+        <polygon points="10 9.2 15.5 12 10 14.8"/>
+    """,
+    "user-trash-symbolic": """
+        <line x1="5" y1="7" x2="19" y2="7"/>
+        <path d="M 7 7 V 18.5 C 7 19.3 7.7 20 8.5 20 H 15.5 C 16.3 20 17 19.3 17 18.5 V 7"/>
+        <path d="M 9.5 7 V 5 C 9.5 4.4 9.9 4 10.5 4 H 13.5 C 14.1 4 14.5 4.4 14.5 5 V 7"/>
+    """,
+    "battery-full-symbolic": """
+        <rect x="3" y="7" width="16" height="10" rx="2"/>
+        <line x1="21" y1="10" x2="21" y2="14"/>
+        <rect x="5.5" y="9.5" width="11" height="5" rx="0.8" fill="currentColor" stroke="none"/>
+    """,
+    "battery-good-symbolic": """
+        <rect x="3" y="7" width="16" height="10" rx="2"/>
+        <line x1="21" y1="10" x2="21" y2="14"/>
+        <rect x="5.5" y="9.5" width="7.5" height="5" rx="0.8" fill="currentColor" stroke="none"/>
+    """,
+    "battery-low-symbolic": """
+        <rect x="3" y="7" width="16" height="10" rx="2"/>
+        <line x1="21" y1="10" x2="21" y2="14"/>
+        <rect x="5.5" y="9.5" width="3.5" height="5" rx="0.8" fill="currentColor" stroke="none"/>
+    """,
+    "audio-volume-muted-symbolic": """
+        <polygon points="4.5 9.5 8.5 9.5 13 5.5 13 18.5 8.5 14.5 4.5 14.5"/>
+        <line x1="16.5" y1="9.5" x2="20.5" y2="14.5"/>
+        <line x1="20.5" y1="9.5" x2="16.5" y2="14.5"/>
+    """,
+    "display-brightness-symbolic": """
+        <circle cx="12" cy="12" r="4"/>
+        <line x1="12" y1="3.5" x2="12" y2="5.5"/>
+        <line x1="12" y1="18.5" x2="12" y2="20.5"/>
+        <line x1="3.5" y1="12" x2="5.5" y2="12"/>
+        <line x1="18.5" y1="12" x2="20.5" y2="12"/>
+        <line x1="6" y1="6" x2="7.5" y2="7.5"/>
+        <line x1="16.5" y1="16.5" x2="18" y2="18"/>
+        <line x1="6" y1="18" x2="7.5" y2="16.5"/>
+        <line x1="16.5" y1="7.5" x2="18" y2="6"/>
+    """,
+    "system-lock-screen-symbolic": """
+        <rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/>
+        <path d="M 8.5 10.5 V 7.5 C 8.5 5.6 10.1 4 12 4 C 13.9 4 15.5 5.6 15.5 7.5 V 10.5"/>
+    """,
+    "system-shutdown-symbolic": """
+        <line x1="12" y1="4" x2="12" y2="11"/>
+        <path d="M 7.2 6.8 A 7.5 7.5 0 1 0 16.8 6.8"/>
+    """,
+    "system-reboot-symbolic": """
+        <path d="M 18.5 12 A 6.5 6.5 0 1 1 16.6 7.4"/>
+        <polyline points="17 4 17.5 7.8 13.7 8.3"/>
+    """,
+    "system-search-symbolic": """
+        <circle cx="10.5" cy="10.5" r="6"/>
+        <line x1="15" y1="15" x2="19.5" y2="19.5"/>
+    """,
+    "preferences-system-symbolic": """
+        <circle cx="12" cy="12" r="3"/>
+        <circle cx="12" cy="12" r="7.5" stroke-dasharray="2.5 2.2"/>
+    """,
+    "software-update-available-symbolic": """
+        <path d="M 12 4 L 18.5 7.5 V 13 C 18.5 16.8 15.6 19.6 12 20.5 C 8.4 19.6 5.5 16.8 5.5 13 V 7.5 Z"/>
+        <polyline points="9 12.5 12 9.5 15 12.5"/>
+        <line x1="12" y1="9.5" x2="12" y2="15.5"/>
+    """,
+    "emblem-ok-symbolic": """
+        <circle cx="12" cy="12" r="8.5"/>
+        <polyline points="8.5 12.2 11 14.8 15.8 9.5"/>
+    """,
+    "dialog-warning-symbolic": """
+        <polygon points="12 4 20.5 19 3.5 19"/>
+        <line x1="12" y1="9.5" x2="12" y2="14"/>
+        <circle cx="12" cy="16.8" r="0.8" fill="currentColor" stroke="none"/>
+    """,
+    "dialog-error-symbolic": """
+        <circle cx="12" cy="12" r="8.5"/>
+        <line x1="9" y1="9" x2="15" y2="15"/>
+        <line x1="15" y1="9" x2="9" y2="15"/>
+    """,
+    "media-playback-start-symbolic": """
+        <polygon points="8 6 18 12 8 18"/>
+    """,
+    "media-playback-pause-symbolic": """
+        <line x1="9" y1="6.5" x2="9" y2="17.5"/>
+        <line x1="15" y1="6.5" x2="15" y2="17.5"/>
+    """,
+    "media-skip-forward-symbolic": """
+        <polygon points="5.5 7 13.5 12 5.5 17"/>
+        <line x1="17" y1="7" x2="17" y2="17"/>
+    """,
+    "media-skip-backward-symbolic": """
+        <polygon points="18.5 7 10.5 12 18.5 17"/>
+        <line x1="7" y1="7" x2="7" y2="17"/>
+    """,
+    "utilities-terminal-symbolic": """
+        <rect x="3.5" y="5" width="17" height="14" rx="2"/>
+        <polyline points="7.5 9.5 10.5 12 7.5 14.5"/>
+        <line x1="12.5" y1="14.5" x2="16" y2="14.5"/>
+    """,
+    "edit-copy-symbolic": """
+        <rect x="8.5" y="8.5" width="10.5" height="11.5" rx="1.5"/>
+        <path d="M 15 8.5 V 5.5 C 15 4.7 14.3 4 13.5 4 H 6.5 C 5.7 4 5 4.7 5 5.5 V 14.5 C 5 15.3 5.7 16 6.5 16 H 8.5"/>
+    """,
+    "view-refresh-symbolic": """
+        <path d="M 18.5 12 A 6.5 6.5 0 1 1 16.6 7.4"/>
+        <polyline points="17 4 17.5 7.8 13.7 8.3"/>
+    """,
+    "window-close-symbolic": """
+        <line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/>
+        <line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/>
+    """,
+    "list-add-symbolic": """
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+    """,
+    "list-remove-symbolic": """
+        <line x1="5" y1="12" x2="19" y2="12"/>
+    """,
+    "go-previous-symbolic": """
+        <polyline points="14.5 6 8.5 12 14.5 18"/>
+    """,
+    "go-next-symbolic": """
+        <polyline points="9.5 6 15.5 12 9.5 18"/>
+    """,
+    "go-up-symbolic": """
+        <polyline points="6 14.5 12 8.5 18 14.5"/>
+    """,
+    "go-down-symbolic": """
+        <polyline points="6 9.5 12 15.5 18 9.5"/>
+    """,
+    "notifications-symbolic": """
+        <path d="M 6.5 15.5 V 10.5 C 6.5 7.5 8.9 5 12 5 C 15.1 5 17.5 7.5 17.5 10.5 V 15.5 L 19 17.5 H 5 Z"/>
+        <path d="M 10 17.5 C 10 18.6 10.9 19.5 12 19.5 C 13.1 19.5 14 18.6 14 17.5"/>
+    """,
+    "avatar-default-symbolic": """
+        <circle cx="12" cy="8.5" r="3.5"/>
+        <path d="M 5.5 19.5 C 5.5 16.2 8.4 14 12 14 C 15.6 14 18.5 16.2 18.5 19.5"/>
+    """,
+    "eye-open-symbolic": """
+        <path d="M 3.5 12 C 5.8 7.8 8.7 6 12 6 C 15.3 6 18.2 7.8 20.5 12 C 18.2 16.2 15.3 18 12 18 C 8.7 18 5.8 16.2 3.5 12 Z"/>
+        <circle cx="12" cy="12" r="2.6"/>
+    """,
+    "starred-symbolic": """
+        <polygon points="12 4.5 14.3 9.4 19.6 10.1 15.8 13.8 16.7 19.1 12 16.6 7.3 19.1 8.2 13.8 4.4 10.1 9.7 9.4"/>
+    """,
+    "network-wired-symbolic": """
+        <rect x="4.5" y="4.5" width="15" height="11" rx="1.5"/>
+        <line x1="12" y1="15.5" x2="12" y2="19.5"/>
+        <line x1="7.5" y1="19.5" x2="16.5" y2="19.5"/>
+    """,
+    "input-keyboard-symbolic": """
+        <rect x="3" y="6.5" width="18" height="11" rx="2"/>
+        <line x1="6.5" y1="10" x2="8.5" y2="10"/>
+        <line x1="11" y1="10" x2="13" y2="10"/>
+        <line x1="15.5" y1="10" x2="17.5" y2="10"/>
+        <line x1="8" y1="14" x2="16" y2="14"/>
     """,
 }
 
@@ -412,6 +863,14 @@ Type=Fixed
             f.write(render_app_icon(name, spec, mode=mode, size=16))
         with open(os.path.join(theme_dir, "24", "apps", f"{name}.svg"), "w", encoding="utf-8") as f:
             f.write(render_app_icon(name, spec, mode=mode, size=24))
+        if name.endswith("craft") or name == "artcraft-launcher":
+            for alias in (f"ai.storyteller.{name}", f"ai.storyteller.{name}.nightly"):
+                with open(os.path.join(theme_dir, "scalable", "apps", f"{alias}.svg"), "w", encoding="utf-8") as f:
+                    f.write(render_app_icon(alias, spec, mode=mode, size=128))
+                with open(os.path.join(theme_dir, "16", "apps", f"{alias}.svg"), "w", encoding="utf-8") as f:
+                    f.write(render_app_icon(alias, spec, mode=mode, size=16))
+                with open(os.path.join(theme_dir, "24", "apps", f"{alias}.svg"), "w", encoding="utf-8") as f:
+                    f.write(render_app_icon(alias, spec, mode=mode, size=24))
 
     for name, (top, bot, glyph) in PLACES.items():
         with open(os.path.join(theme_dir, "scalable", "places", f"{name}.svg"), "w", encoding="utf-8") as f:
