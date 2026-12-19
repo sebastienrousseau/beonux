@@ -107,7 +107,6 @@ Item {
         anchors.centerIn: parent
         width: Math.round(root.size * 0.62)
         height: Math.round(root.size * 0.62)
-        fillMode: Image.PreserveAspectFit
         smooth: true
         mipmap: true
         asynchronous: true
@@ -123,7 +122,6 @@ Item {
         anchors.centerIn: parent
         width: Math.round(root.size * 0.62)
         height: Math.round(root.size * 0.62)
-        fillMode: Image.PreserveAspectFit
         smooth: true
         mipmap: true
         asynchronous: true
