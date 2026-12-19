@@ -27,6 +27,7 @@ mkosi.localrepo/
 target/
 mkosi.extra/usr/local/bin/beonux-ctl
 mkosi.extra/usr/share/beonux/dotfiles/
+mkosi.extra/var/lib/pacman/sync/
 
 # OS / Editor
 .DS_Store
