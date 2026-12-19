@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== Beonux Software Update ==="
+beonux-ctl status || true
+echo
+
+if command -v flatpak >/dev/null 2>&1; then
+    echo "-> Updating Flatpak applications..."
+    flatpak update -y --noninteractive || true
+fi
+
+if command -v chezmoi >/dev/null 2>&1 && [ -d "${HOME}/.dotfiles" ]; then
+    echo "-> Updating dotfiles..."
+    chezmoi update --apply --force || true
+fi
+
+if command -v mise >/dev/null 2>&1; then
+    echo "-> Upgrading mise runtimes..."
+    mise upgrade --yes || true
+fi
+
+echo
+echo "OS /usr updates use verified systemd-sysupdate images (beonux-ctl status)."
+read -r -p "Press Enter to close..." _

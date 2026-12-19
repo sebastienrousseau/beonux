@@ -125,7 +125,9 @@ Item {
         smooth: true
         mipmap: true
         asynchronous: true
-        source: root.resolvedMode === "dank" ? "file://" + Theme.shellDir + "/assets/duxlogo.svg" : ""
+        source: root.resolvedMode === "dank"
+            ? ("file://" + Theme.shellDir + "/assets/" + (!root.colorize && Theme.isLightMode ? "beonux-symbol-black.svg" : "duxlogo.svg"))
+            : ""
         backer.sourceSize: root.logoSourceSize(dankLogo.source)
         layer.enabled: root.colorize
         layer.textureSize: root.layerTextureSize

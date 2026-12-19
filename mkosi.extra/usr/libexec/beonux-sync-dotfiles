@@ -30,7 +30,7 @@ if isinstance(dock_cfgs, list) and dock_cfgs:
             dc["notch"] = True
             dc["separatePinnedAndRunningApps"] = True
             dc["launcherEnabled"] = True
-            dc["launcherLogoMode"] = "os"
+            dc["launcherLogoMode"] = "dank"
             dc["launcherLogoColorOverride"] = ""
 with open(settings_path, "w") as f:
     json.dump(s, f, indent=2)
