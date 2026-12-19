@@ -27,6 +27,10 @@ fi
 chmod 0755 "${ROOT}/usr/bin/beonux-ctl" "${ROOT}/usr/libexec/beonux-first-login" "${ROOT}/usr/libexec/beonux-sync-dotfiles"
 chmod 0440 "${ROOT}/etc/sudoers.d/10-wheel"
 
+if [ -f "${ROOT}/usr/share/applications/arch-update.desktop" ]; then
+    sed -i 's/^Name=.*/Name=Software Update/' "${ROOT}/usr/share/applications/arch-update.desktop"
+fi
+
 # 3b. Provision default dev/live user 'beonux' (password: beonux) in wheel/video/input/audio/render
 BEONUX_HASH="$(openssl passwd -6 beonux)"
 if ! grep -q '^beonux:' "${ROOT}/etc/passwd"; then

@@ -51,6 +51,8 @@
       "showOnLastDisplay": true,
       "position": 1,
       "mode": "compact",
+      "notch": true,
+      "separatePinnedAndRunningApps": true,
       "middleClickAction": "close",
       "taskbarAlign": "center",
       "iconSize": 44,

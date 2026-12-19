@@ -23,6 +23,15 @@ except Exception:
 s["iconThemeDark"] = "Beonux"
 s["iconThemeLight"] = "Beonux"
 s["iconThemePerMode"] = False
+dock_cfgs = s.get("dockConfigs")
+if isinstance(dock_cfgs, list) and dock_cfgs:
+    for dc in dock_cfgs:
+        if isinstance(dc, dict):
+            dc["notch"] = True
+            dc["separatePinnedAndRunningApps"] = True
+            dc["launcherEnabled"] = True
+            dc["launcherLogoMode"] = "os"
+            dc["launcherLogoColorOverride"] = ""
 with open(settings_path, "w") as f:
     json.dump(s, f, indent=2)
 
@@ -36,6 +45,7 @@ sess["perModeWallpaper"] = True
 sess["wallpaperPath"] = "/usr/share/beonux/wallpapers/beonux-dark.png"
 sess["wallpaperPathDark"] = "/usr/share/beonux/wallpapers/beonux-dark.png"
 sess["wallpaperPathLight"] = "/usr/share/beonux/wallpapers/beonux-light.png"
+sess["dockPins"] = {"dock": ["yazi", "kitty", "com.google.Chrome", "beonux-ctl"]}
 with open(session_path, "w") as f:
     json.dump(sess, f, indent=2)
 PY
