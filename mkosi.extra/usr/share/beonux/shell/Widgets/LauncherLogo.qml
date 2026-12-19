@@ -105,8 +105,9 @@ Item {
         id: beonuxOsLogo
         visible: root.resolvedMode === "os" && !root.colorize
         anchors.centerIn: parent
-        width: root.size
-        height: root.size
+        width: Math.round(root.size * 0.62)
+        height: Math.round(root.size * 0.62)
+        fillMode: Image.PreserveAspectFit
         smooth: true
         mipmap: true
         asynchronous: true
@@ -120,8 +121,9 @@ Item {
         id: dankLogo
         visible: root.resolvedMode === "dank"
         anchors.centerIn: parent
-        width: root.size
-        height: root.size
+        width: Math.round(root.size * 0.62)
+        height: Math.round(root.size * 0.62)
+        fillMode: Image.PreserveAspectFit
         smooth: true
         mipmap: true
         asynchronous: true
